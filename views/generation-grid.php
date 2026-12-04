@@ -1,0 +1,99 @@
+<?php
+/**
+ * Layout Type 2: Generation Leaf Grid (Direct Parent of Products)
+ * Expects $route with keys: title, parent, category, products, surface
+ * Limits initial render to 25 products with a "Load More" button for the rest.
+ */
+$parentTitle = $route['parent']['title'] ?? 'Home';
+$parentUrl   = $route['parent']['url'] ?? '/';
+$title       = $route['title'] ?? '';
+$category    = $route['category'] ?? [];
+$products    = $route['products'] ?? [];
+$surface     = $route['surface'] ?? null;
+$catShopBase = boots_category_shop_url((string) ($category['fullPath'] ?? ''), $surface);
+
+$initialLimit = 25;
+$initialProducts = array_slice($products, 0, $initialLimit);
+$remainingProducts = array_slice($products, $initialLimit);
+$remainingPayload = [];
+foreach ($remainingProducts as $prod) {
+    $prodSlug = (string) ($prod['slug'] ?? $prod['id'] ?? '');
+    $images = is_array($prod['images'] ?? null) ? $prod['images'] : [];
+    $firstImg = $images[0] ?? null;
+    $remainingPayload[] = [
+        'title'  => (string) ($prod['title'] ?? ''),
+        'url'    => rtrim($catShopBase, '/') . '/' . rawurlencode($prodSlug),
+        'imgUrl' => boots_media_url($firstImg),
+        'imgW'   => (int) ($firstImg['width'] ?? 1000) ?: 1000,
+        'imgH'   => (int) ($firstImg['height'] ?? 664) ?: 664,
+    ];
+}
+?>
+<!-- Layout Type 2: Generation Leaf Grid (Direct Parent of Products) -->
+<div class="framer-Y5wN5 framer-7xnR9 framer-z8Coy framer-XR1SL framer-1ndc8b4"
+  style="width:100%; display:flex; flex-direction:column; align-items:center;">
+  <div class="framer-45c6nf" data-framer-name="Container">
+    <div class="framer-1n6m490" data-framer-name="Hero Section">
+      <div class="framer-14njtr0" data-framer-name="Container">
+
+        <!-- Back Navigation to Silo / Parent Model -->
+        <a class="framer-xxoq3u framer-pu5eq8" data-framer-name="Last Page Navigation" href="<?= boots_h($parentUrl) ?>"
+          style="text-decoration:none; cursor:pointer">
+          <div class="framer-ezkXM framer-3go6db"></div>
+          <div class="framer-makdnx" data-framer-component-type="RichTextContainer" style="transform:none">
+            <p class="framer-text framer-styles-preset-1mq2mmv" data-styles-preset="lT1Or1PIR" dir="auto"><?= boots_h($parentTitle) ?></p>
+          </div>
+        </a>
+
+        <!-- Generation Title -->
+        <div class="framer-1b25r3y" data-framer-component-type="RichTextContainer" style="transform:none">
+          <h1 class="framer-text framer-styles-preset-wimov3" data-styles-preset="uj4_Wvenb" dir="auto"><?= boots_h($title) ?></h1>
+        </div>
+
+      </div>
+
+      <!-- Dynamic Product Grid -->
+      <div class="framer-1t60wnz" id="boots-product-grid">
+        <?php foreach ($initialProducts as $idx => $prod):
+          $prodSlug = (string) ($prod['slug'] ?? $prod['id'] ?? '');
+          $prodUrl  = rtrim($catShopBase, '/') . '/' . rawurlencode($prodSlug);
+          $prodTitle = (string) ($prod['title'] ?? '');
+          $images = is_array($prod['images'] ?? null) ? $prod['images'] : [];
+          $firstImg = $images[0] ?? null;
+          $imgUrl = boots_media_url($firstImg);
+          $imgW = (int) ($firstImg['width'] ?? 1000) ?: 1000;
+          $imgH = (int) ($firstImg['height'] ?? 664) ?: 664;
+          $loadingAttr = $idx < 10 ? 'eager' : 'lazy';
+          $priorityAttr = $idx < 5 ? ' fetchpriority="high"' : '';
+        ?>
+        <div class="ssr-variant">
+          <a class="framer-1re04rx framer-zsqnn5" data-framer-name="Image" href="<?= boots_h($prodUrl) ?>"
+            style="text-decoration:none; display:block; position:relative;">
+            <div style="position:absolute;border-radius:inherit;top:0;right:0;bottom:0;left:0"
+              data-framer-background-image-wrapper="true">
+              <img loading="<?= $loadingAttr ?>" decoding="async"<?= $priorityAttr ?> width="<?= $imgW ?>" height="<?= $imgH ?>"
+                sizes="(min-width: 1200px) max((min(100vw - 40px, 1600px) - 180px) / 5, 50px), (min-width: 810px) and (max-width: 1199.98px) max((min(100vw - 40px, 1600px) - 75px) / 4, 50px), (max-width: 809.98px) max((min(100vw - 40px, 1600px) - 45px) / 2, 50px)"
+                src="<?= boots_h($imgUrl) ?>" alt="<?= boots_h($prodTitle) ?>"
+                style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:cover">
+            </div>
+            <div class="framer-5lgs2q framer-xtdgxe" data-framer-name="Count Container">
+              <div class="framer-3lsn14 framer-x44i16" data-framer-component-type="RichTextContainer"
+                style="transform:none">
+                <p class="framer-text framer-styles-preset-1qa0z45" data-styles-preset="wCKg7y1z6" dir="auto"><?= boots_h($prodTitle) ?></p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <?php endforeach; ?>
+      </div>
+
+      <?php if (count($remainingPayload) > 0): ?>
+      <div class="boots-load-more-wrap">
+        <button type="button" id="boots-load-more-btn" class="boots-load-more-btn">Load More</button>
+      </div>
+      <script id="boots-grid-remaining" type="application/json"><?= json_encode($remainingPayload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+      <?php endif; ?>
+
+    </div>
+  </div>
+</div>
