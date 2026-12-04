@@ -3505,7 +3505,8 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
 .boots-ig-order-btn.boots-ig-mobile-btn,
 .boots-floating-order-now .boots-ig-order-btn {
   height: 52px !important;
-  padding: 10px 14px !important;
+  padding: 10px !important;
+  gap: 5px !important;
 }
 
 .boots-ig-order-btn .framer-184bgm4 p,
