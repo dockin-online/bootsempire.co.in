@@ -169,14 +169,14 @@
                     </div>
                   </a>
                   <div class="framer-1mmcnu2" data-framer-name="Buttons Container">
+                    <div class="framer-1vl0tvn boots-mobile-search-btn" data-border="true" data-framer-name="Search Button" role="button" tabindex="0" aria-label="Search" style="--border-bottom-width:1px;--border-color:rgb(34, 34, 34);--border-left-width:1px;--border-right-width:1px;--border-style:dashed;--border-top-width:1px;cursor:pointer">
+                      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="rgb(0, 0, 0)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"></circle><line x1="21" y1="21" x2="15.8" y2="15.8"></line></svg>
+                    </div>
                     <div class="framer-74rar9" data-border="true" data-framer-name="Hamburger Button" data-highlight="true" tabindex="0" style="--border-bottom-width:1px;--border-color:var(--token-18cb32d6-9a8e-4c9a-827e-05a7328cc52d, rgb(0, 0, 0));--border-left-width:1px;--border-right-width:1px;--border-style:dashed;--border-top-width:1px;cursor:pointer">
                       <div class="framer-vd3y7w">
                         <div class="framer-up0ggs" style="background-color:var(--token-18cb32d6-9a8e-4c9a-827e-05a7328cc52d, rgb(0, 0, 0));border-bottom-left-radius:2px;border-bottom-right-radius:2px;border-top-left-radius:2px;border-top-right-radius:2px"></div>
                         <div class="framer-1nmri92" style="background-color:var(--token-18cb32d6-9a8e-4c9a-827e-05a7328cc52d, rgb(0, 0, 0));border-bottom-left-radius:2px;border-bottom-right-radius:2px;border-top-left-radius:2px;border-top-right-radius:2px"></div>
                       </div>
-                    </div>
-                    <div class="framer-1vl0tvn boots-mobile-search-btn" data-border="true" data-framer-name="Search Button" role="button" tabindex="0" aria-label="Search" style="--border-bottom-width:1px;--border-color:rgb(34, 34, 34);--border-left-width:1px;--border-right-width:1px;--border-style:dashed;--border-top-width:1px;cursor:pointer">
-                      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="rgb(0, 0, 0)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"></circle><line x1="21" y1="21" x2="15.8" y2="15.8"></line></svg>
                     </div>
                   </div>
                 </div>
@@ -1033,14 +1033,18 @@
   BootsTemplate.registerComponent('floatingOrderButton', {
     init: function () {
       const imgPath = '/assets/media/shared/instagram-order.svg';
+      const existing = document.querySelector('.boots-floating-order-now a');
+      if (existing) {
+        existing.outerHTML = `<a class="framer-wetnG framer-wa64e framer-ulqofz framer-v-fbq14q framer-vxg36d boots-ig-order-btn boots-ig-mobile-btn" data-border="true" data-framer-name="IG Tablet - Mobile" href="https://wa.me/918826524723" target="_blank" style="--border-bottom-width:1px;--border-color:rgb(149, 124, 214);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:var(--token-2792bf1b-a665-46b2-aa9c-8a03d5378a5c, rgb(255, 255, 255));border-radius:30px"><div class="framer-184bgm4" data-framer-component-type="RichTextContainer" style="transform:none"><p class="framer-text framer-styles-preset-jm1fxj" data-styles-preset="jHZzQ3giB" dir="auto"><span data-text-fill="true" class="framer-text boots-ig-gradient-text">Order Now</span></p></div><div class="framer-1qwuz5l boots-ig-icon-mobile" data-framer-name="Image"><div style="position:absolute;border-radius:inherit;top:0;right:0;bottom:0;left:0" data-framer-background-image-wrapper="true"><img decoding="async" width="132" height="132" src="${imgPath}" alt="" style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:cover"></div></div></a>`;
+        return;
+      }
 
       if (document.querySelector('.boots-floating-order-now-wrapper')) return;
-
       const floatBtn = document.createElement('div');
       floatBtn.className = 'ssr-variant hidden-gds7e7 boots-floating-order-now-wrapper';
       floatBtn.innerHTML = `
         <div class="framer-u6sc3y-container boots-floating-order-now hidden-gds7e7">
-          <a class="framer-iOpsu framer-wa64e framer-ulqofz framer-v-jg8gsd framer-vxg36d boots-ig-order-btn" data-border="true" data-framer-name="IG Tablet - Mobile" href="https://wa.me/918826524723" target="_blank" style="--border-bottom-width:1px;--border-color:rgb(149, 124, 214);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:var(--token-2792bf1b-a665-46b2-aa9c-8a03d5378a5c, rgb(255, 255, 255));border-radius:30px">
+          <a class="framer-wetnG framer-wa64e framer-ulqofz framer-v-fbq14q framer-vxg36d boots-ig-order-btn boots-ig-mobile-btn" data-border="true" data-framer-name="IG Tablet - Mobile" href="https://wa.me/918826524723" target="_blank" style="--border-bottom-width:1px;--border-color:rgb(149, 124, 214);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:var(--token-2792bf1b-a665-46b2-aa9c-8a03d5378a5c, rgb(255, 255, 255));border-radius:30px">
             <div class="framer-184bgm4" data-framer-component-type="RichTextContainer" style="transform:none">
               <p class="framer-text framer-styles-preset-jm1fxj" data-styles-preset="jHZzQ3giB" dir="auto"><span data-text-fill="true" class="framer-text boots-ig-gradient-text">Order Now</span></p>
             </div>

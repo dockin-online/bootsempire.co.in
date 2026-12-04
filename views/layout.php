@@ -22,7 +22,7 @@
 
   <!-- Boots Empire Design System & Catalog Styles -->
   <link rel="stylesheet" href="/templates/framer-catalog-bundle.css?v=21">
-  <link rel="stylesheet" href="/templates/main-template.css?v=25">
+  <link rel="stylesheet" href="/templates/main-template.css?v=26">
 
   <style>
     /* Force white background */
@@ -86,7 +86,7 @@
   <?php require __DIR__ . '/partials/footer.php'; ?>
 
   <!-- Boots Empire Core Template Script -->
-  <script src="/templates/main-template.js?v=26" defer></script>
+  <script src="/templates/main-template.js?v=27" defer></script>
 </body>
 
 </html>

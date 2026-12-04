@@ -3390,15 +3390,21 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   color: #111111;
 }
 
-/* Tablet/Mobile Navbar Search & Hamburger Buttons (35x35 container, 25x25 search icon, 3px padding, no MENU text) */
+/* Tablet/Mobile Navbar Search & Hamburger Buttons (35x35 container, 25x25 search icon, 3px padding, 10px gap, no MENU text) */
 .boots-navbar-container .framer-1mmcnu2 {
   display: flex !important;
   flex-direction: row !important;
+  flex-wrap: nowrap !important;
   align-items: center !important;
-  justify-content: center !important;
+  justify-content: flex-end !important;
   gap: 10px !important;
-  width: auto !important;
+  column-gap: 10px !important;
+  width: 80px !important;
+  min-width: 80px !important;
   height: 35px !important;
+  overflow: visible !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
 }
 
 .boots-navbar-container .framer-74rar9,
@@ -3407,12 +3413,18 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   height: 35px !important;
   min-width: 35px !important;
   min-height: 35px !important;
+  max-width: 35px !important;
+  max-height: 35px !important;
   padding: 3px !important;
+  margin: 0 !important;
   box-sizing: border-box !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  flex-shrink: 0 !important;
   cursor: pointer !important;
 }
 
@@ -3451,10 +3463,42 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   contain: layout style paint;
 }
 
-/* IG Desktop & IG Tablet-Mobile Order Now Button */
+.framer-pTUAu,
+.boots-community-card-container,
+.boots-footer-container {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+/* IG Desktop & IG Tablet-Mobile Order Now Button (exact Framer dimensions & gradient) */
 .boots-ig-order-btn {
   --border-color: rgb(149, 124, 214) !important;
-  gap: 5px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  height: 35px !important;
+  padding: 5px 12px !important;
+  box-sizing: border-box !important;
+  border-radius: 30px !important;
+  background-color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.boots-ig-order-btn.boots-ig-mobile-btn,
+.boots-floating-order-now .boots-ig-order-btn {
+  height: 52px !important;
+  padding: 10px 14px !important;
+}
+
+.boots-ig-order-btn .framer-184bgm4 p,
+.boots-ig-order-btn p.framer-styles-preset-jm1fxj {
+  font-family: "Dela Gothic One", "Dela Gothic One Placeholder", sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 21.6px !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
 }
 
 .boots-ig-gradient-text {
@@ -3463,24 +3507,19 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   color: transparent !important;
-  display: inline-block;
+  display: inline-block !important;
 }
 
 .boots-ig-icon-desktop {
   width: 20px !important;
   height: 20px !important;
   flex-shrink: 0 !important;
+  position: relative !important;
 }
 
 .boots-ig-icon-mobile {
   width: 27px !important;
   height: 27px !important;
   flex-shrink: 0 !important;
-}
-
-.framer-pTUAu,
-.boots-community-card-container,
-.boots-footer-container {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
+  position: relative !important;
 }
