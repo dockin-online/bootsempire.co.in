@@ -1481,6 +1481,7 @@
       if (!modal) {
         modal = document.createElement('div');
         modal.id = 'boots-prod-modal';
+        modal.className = 'boots-prod-modal';
         modal.setAttribute('role', 'dialog');
         modal.setAttribute('aria-modal', 'true');
         modal.setAttribute('aria-hidden', 'true');
