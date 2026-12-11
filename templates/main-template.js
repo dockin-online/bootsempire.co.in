@@ -1067,7 +1067,6 @@
           if (link) closeMenu();
         });
         menuOverlay.querySelectorAll('.boots-mobile-footer-link').forEach(function (link) {
-          link.addEventListener('click', closeMenu);
         });
       }
     }
