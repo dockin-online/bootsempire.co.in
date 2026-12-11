@@ -58,6 +58,17 @@ foreach ($res['docs'] ?? [] as $doc) {
         $crumbs[] = $label;
     }
 
+    $menuImage = !empty($doc['menuImage']) ? boots_media_url($doc['menuImage']) : '';
+    if ($menuImage === '' && $parentId === 0) {
+        $fallbackMenuImages = [
+            'football-boots' => '/assets/media/home/limited%20edition/1.avif',
+            'retro-boots'    => '/assets/media/home/limited%20edition/4.avif',
+            'gloves'         => '/assets/media/home/surfaces/fg.avif',
+            'accessories'    => '/assets/media/home/surfaces/tf.avif',
+        ];
+        $menuImage = $fallbackMenuImages[$slug] ?? '';
+    }
+
     $items[] = [
         'id'            => (int) ($doc['id'] ?? 0),
         'parentId'      => $parentId,
@@ -67,6 +78,7 @@ foreach ($res['docs'] ?? [] as $doc) {
         'type'          => $typeName,
         'url'           => boots_category_shop_url($fullPath),
         'breadcrumb'    => implode(' › ', $crumbs),
+        'menuImage'     => $menuImage,
     ];
 }
 

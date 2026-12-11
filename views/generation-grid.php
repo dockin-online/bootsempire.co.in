@@ -19,11 +19,13 @@ $remainingPayload = [];
 foreach ($remainingProducts as $prod) {
     $prodSlug = (string) ($prod['slug'] ?? $prod['id'] ?? '');
     $images = is_array($prod['images'] ?? null) ? $prod['images'] : [];
+    $imgUrls = array_values(array_filter(array_map('boots_media_url', $images)));
     $firstImg = $images[0] ?? null;
     $remainingPayload[] = [
         'title'  => (string) ($prod['title'] ?? ''),
         'url'    => rtrim($catShopBase, '/') . '/' . rawurlencode($prodSlug),
         'imgUrl' => boots_media_url($firstImg),
+        'images' => $imgUrls,
         'imgW'   => (int) ($firstImg['width'] ?? 1000) ?: 1000,
         'imgH'   => (int) ($firstImg['height'] ?? 664) ?: 664,
     ];
@@ -59,6 +61,7 @@ foreach ($remainingProducts as $prod) {
           $prodUrl  = rtrim($catShopBase, '/') . '/' . rawurlencode($prodSlug);
           $prodTitle = (string) ($prod['title'] ?? '');
           $images = is_array($prod['images'] ?? null) ? $prod['images'] : [];
+          $imgUrls = array_values(array_filter(array_map('boots_media_url', $images)));
           $firstImg = $images[0] ?? null;
           $imgUrl = boots_media_url($firstImg);
           $imgW = (int) ($firstImg['width'] ?? 1000) ?: 1000;
@@ -68,19 +71,15 @@ foreach ($remainingProducts as $prod) {
         ?>
         <div class="ssr-variant">
           <a class="framer-1re04rx framer-zsqnn5" data-framer-name="Image" href="<?= boots_h($prodUrl) ?>"
-            style="text-decoration:none; display:block; position:relative;">
+            style="text-decoration:none; display:block; position:relative; border: 1px solid #e5e5e5; border-radius: 10px; overflow: hidden;"
+            data-images="<?= boots_h(json_encode($imgUrls, JSON_UNESCAPED_SLASHES)) ?>"
+            data-title="<?= boots_h($prodTitle) ?>">
             <div style="position:absolute;border-radius:inherit;top:0;right:0;bottom:0;left:0"
               data-framer-background-image-wrapper="true">
               <img loading="<?= $loadingAttr ?>" decoding="async"<?= $priorityAttr ?> width="<?= $imgW ?>" height="<?= $imgH ?>"
                 sizes="(min-width: 1200px) max((min(100vw - 40px, 1600px) - 180px) / 5, 50px), (min-width: 810px) and (max-width: 1199.98px) max((min(100vw - 40px, 1600px) - 75px) / 4, 50px), (max-width: 809.98px) max((min(100vw - 40px, 1600px) - 45px) / 2, 50px)"
                 src="<?= boots_h($imgUrl) ?>" alt="<?= boots_h($prodTitle) ?>"
                 style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:cover">
-            </div>
-            <div class="framer-5lgs2q framer-xtdgxe" data-framer-name="Count Container">
-              <div class="framer-3lsn14 framer-x44i16" data-framer-component-type="RichTextContainer"
-                style="transform:none">
-                <p class="framer-text framer-styles-preset-1qa0z45" data-styles-preset="wCKg7y1z6" dir="auto"><?= boots_h($prodTitle) ?></p>
-              </div>
             </div>
           </a>
         </div>
@@ -97,3 +96,128 @@ foreach ($remainingProducts as $prod) {
     </div>
   </div>
 </div>
+<style>
+#boots-prod-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+#boots-prod-modal.is-open {
+  display: flex;
+}
+#boots-prod-modal .boots-prod-modal-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+#boots-prod-modal .boots-prod-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #e5e5e5;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111111;
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+#boots-prod-modal .boots-prod-modal-close:hover {
+  background: #f3f3f3;
+}
+#boots-prod-modal .boots-prod-modal-title {
+  margin: 0 36px 12px 0;
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #111111;
+  line-height: 1.3;
+}
+#boots-prod-modal .boots-prod-modal-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-radius: 12px;
+  background: #f8f8f8;
+}
+#boots-prod-modal .boots-prod-modal-track::-webkit-scrollbar {
+  display: none;
+}
+#boots-prod-modal .boots-prod-modal-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#boots-prod-modal .boots-prod-modal-slide img {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+#boots-prod-modal .boots-prod-modal-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-top: 12px;
+  scrollbar-width: none;
+}
+#boots-prod-modal .boots-prod-modal-thumbs::-webkit-scrollbar {
+  display: none;
+}
+#boots-prod-modal .boots-prod-modal-thumb {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  overflow: hidden;
+  cursor: pointer;
+  background: #f5f5f5;
+  opacity: 0.65;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+#boots-prod-modal .boots-prod-modal-thumb.is-active {
+  border: 2px solid #3AA63A;
+  opacity: 1;
+}
+#boots-prod-modal .boots-prod-modal-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>

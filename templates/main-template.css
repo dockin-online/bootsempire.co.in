@@ -4735,3 +4735,87 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   font-weight: 500 !important;
   color: rgba(255, 255, 255, 0.92) !important;
 }
+
+/* 8. Shop from Limited Edition full-bleed boot image & darker number */
+.boots-le-card {
+  position: relative !important;
+  overflow: hidden !important;
+  height: 360px !important;
+  min-height: 360px !important;
+}
+
+@media (max-width: 809.98px) {
+  .boots-le-card {
+    height: 295px !important;
+    min-height: 295px !important;
+  }
+}
+
+.boots-le-top,
+.boots-le-meta {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.boots-le-img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+.boots-le-img img {
+  height: 100% !important;
+  width: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+
+.boots-le-num {
+  color: rgba(0, 0, 0, 0.34) !important;
+}
+
+/* 9. Mobile Menu 60px Banner Cards */
+.boots-mobile-item {
+  height: 60px !important;
+  min-height: 60px !important;
+  border-radius: 10px !important;
+  padding: 0 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: linear-gradient(90deg, #f3f4f6 0%, #e5e7eb 100%) !important;
+  margin-bottom: 8px !important;
+  overflow: hidden !important;
+  border-bottom: none !important;
+}
+
+.boots-mobile-item-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: 100% !important;
+}
+
+.boots-mobile-item-img {
+  height: 52px !important;
+  width: 84px !important;
+  object-fit: contain !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+.boots-mobile-item-label {
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #111111 !important;
+  text-align: left !important;
+}

@@ -898,11 +898,17 @@
       const contactLink = '/contact';
 
       const fallbackRoots = [
-        { id: -1, parentId: 0, name: 'Football Boots', url: '/shop/football-boots' },
-        { id: -2, parentId: 0, name: 'Retro Boots', url: '/shop/retro-boots' },
-        { id: -3, parentId: 0, name: 'Gloves', url: '/shop/gloves' },
-        { id: -4, parentId: 0, name: 'Accessories', url: '/shop/accessories' }
+        { id: -1, parentId: 0, name: 'Football Boots', url: '/shop/football-boots', menuImage: '/assets/media/home/limited%20edition/1.avif' },
+        { id: -2, parentId: 0, name: 'Retro Boots', url: '/shop/retro-boots', menuImage: '/assets/media/home/limited%20edition/4.avif' },
+        { id: -3, parentId: 0, name: 'Gloves', url: '/shop/gloves', menuImage: '/assets/media/home/surfaces/fg.avif' },
+        { id: -4, parentId: 0, name: 'Accessories', url: '/shop/accessories', menuImage: '/assets/media/home/surfaces/tf.avif' }
       ];
+      const fallbackImages = {
+        'Football Boots': '/assets/media/home/limited%20edition/1.avif',
+        'Retro Boots': '/assets/media/home/limited%20edition/4.avif',
+        'Gloves': '/assets/media/home/surfaces/fg.avif',
+        'Accessories': '/assets/media/home/surfaces/tf.avif'
+      };
 
       if (!menuOverlay) {
         menuOverlay = document.createElement('div');
@@ -974,17 +980,25 @@
         const children = getChildrenOf(current.id, cats);
         listEl.innerHTML = children.map(function (cat) {
           const hasKids = getChildrenOf(cat.id, cats).length > 0;
+          const imgSrc = cat.menuImage || (Number(cat.parentId || 0) === 0 ? fallbackImages[cat.name] : '') || '';
+          const imgHtml = imgSrc
+            ? `<img class="boots-mobile-item-img" src="${escapeHtml(imgSrc)}" alt="" loading="lazy" decoding="async" style="width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0;" />`
+            : '';
           if (hasKids) {
             return `
               <button type="button" class="boots-mobile-row" data-cat-id="${cat.id}" data-cat-name="${escapeHtml(cat.name)}">
                 <span>${escapeHtml(cat.name)}</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                <span class="boots-mobile-item-right" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+                  ${imgHtml}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </span>
               </button>
             `;
           }
           return `
             <a href="${escapeHtml(cat.url)}" class="boots-mobile-row">
               <span>${escapeHtml(cat.name)}</span>
+              ${imgHtml ? `<span class="boots-mobile-item-right" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">${imgHtml}</span>` : ''}
             </a>
           `;
         }).join('');
@@ -1254,23 +1268,22 @@
         const slice = remaining.slice(offset, offset + batchSize);
         const frag = document.createDocumentFragment();
         slice.forEach(function (item) {
+          const imgs = Array.isArray(item.images) && item.images.length
+            ? item.images
+            : (item.imgUrl ? [item.imgUrl] : []);
           const wrap = document.createElement('div');
           wrap.className = 'ssr-variant';
           wrap.innerHTML = `
             <a class="framer-1re04rx framer-zsqnn5" data-framer-name="Image" href="${escapeHtml(item.url)}"
-              style="text-decoration:none; display:block; position:relative;">
+              style="text-decoration:none; display:block; position:relative; border: 1px solid #e5e5e5; border-radius: 10px; overflow: hidden;"
+              data-images="${escapeHtml(JSON.stringify(imgs))}"
+              data-title="${escapeHtml(item.title || '')}">
               <div style="position:absolute;border-radius:inherit;top:0;right:0;bottom:0;left:0"
                 data-framer-background-image-wrapper="true">
                 <img loading="lazy" decoding="async" width="${item.imgW || 1000}" height="${item.imgH || 664}"
                   sizes="(min-width: 1200px) max((min(100vw - 40px, 1600px) - 180px) / 5, 50px), (min-width: 810px) and (max-width: 1199.98px) max((min(100vw - 40px, 1600px) - 75px) / 4, 50px), (max-width: 809.98px) max((min(100vw - 40px, 1600px) - 45px) / 2, 50px)"
                   src="${escapeHtml(item.imgUrl)}" alt="${escapeHtml(item.title)}"
                   style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:cover">
-              </div>
-              <div class="framer-5lgs2q framer-xtdgxe" data-framer-name="Count Container">
-                <div class="framer-3lsn14 framer-x44i16" data-framer-component-type="RichTextContainer"
-                  style="transform:none">
-                  <p class="framer-text framer-styles-preset-1qa0z45" data-styles-preset="wCKg7y1z6" dir="auto">${escapeHtml(item.title)}</p>
-                </div>
               </div>
             </a>
           `;
@@ -1440,6 +1453,150 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
           closeLightbox();
+        }
+      });
+    }
+  });
+
+  // -------------------------------------------------------------
+  // Component 17: Generation Grid Product Gallery Modal
+  // -------------------------------------------------------------
+  BootsTemplate.registerComponent('productGalleryModal', {
+    init: function () {
+      if (document._bootsProdModalInit) return;
+      document._bootsProdModalInit = true;
+
+      let modal = document.getElementById('boots-prod-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'boots-prod-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-hidden', 'true');
+        modal.innerHTML =
+          '<div class="boots-prod-modal-card">' +
+            '<button type="button" class="boots-prod-modal-close" aria-label="Close">&times;</button>' +
+            '<div class="boots-prod-modal-title"></div>' +
+            '<div class="boots-prod-modal-track"></div>' +
+            '<div class="boots-prod-modal-thumbs"></div>' +
+          '</div>';
+        document.body.appendChild(modal);
+      }
+
+      const closeBtn = modal.querySelector('.boots-prod-modal-close');
+      const titleEl = modal.querySelector('.boots-prod-modal-title');
+      const trackEl = modal.querySelector('.boots-prod-modal-track');
+      const thumbsEl = modal.querySelector('.boots-prod-modal-thumbs');
+
+      let prevOverflow = '';
+      let lastTrigger = null;
+      let scrollRaf = null;
+
+      function setActiveThumb(idx) {
+        const thumbs = thumbsEl.querySelectorAll('.boots-prod-modal-thumb');
+        thumbs.forEach(function (btn, i) {
+          btn.classList.toggle('is-active', i === idx);
+        });
+      }
+
+      function openModal(card) {
+        let images = [];
+        try {
+          images = JSON.parse(card.getAttribute('data-images') || '[]');
+        } catch (err) {
+          images = [];
+        }
+        if (!Array.isArray(images) || !images.length) {
+          const cardImg = card.querySelector('img');
+          const fallbackSrc = cardImg ? (cardImg.currentSrc || cardImg.getAttribute('src') || '') : '';
+          if (fallbackSrc) images = [fallbackSrc];
+        }
+        if (!images.length) return;
+
+        const title = card.getAttribute('data-title') || '';
+        if (titleEl) {
+          titleEl.textContent = title;
+          titleEl.style.display = title ? '' : 'none';
+        }
+
+        trackEl.innerHTML = images.map(function (src, i) {
+          return '<div class="boots-prod-modal-slide">' +
+            '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(title || ('Product image ' + (i + 1))) + '" draggable="false" />' +
+          '</div>';
+        }).join('');
+
+        thumbsEl.innerHTML = images.map(function (src, i) {
+          return '<button type="button" class="boots-prod-modal-thumb' + (i === 0 ? ' is-active' : '') + '" data-idx="' + i + '" aria-label="View image ' + (i + 1) + '">' +
+            '<img src="' + escapeHtml(src) + '" alt="" loading="lazy" decoding="async" />' +
+          '</button>';
+        }).join('');
+
+        lastTrigger = card;
+        prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        trackEl.scrollLeft = 0;
+        setActiveThumb(0);
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModal() {
+        if (!modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = prevOverflow;
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+        lastTrigger = null;
+      }
+
+      document.addEventListener('click', function (e) {
+        const card = e.target && e.target.closest ? e.target.closest('#boots-product-grid a.framer-1re04rx') : null;
+        if (!card) return;
+        e.preventDefault();
+        openModal(card);
+      });
+
+      if (trackEl) {
+        trackEl.addEventListener('scroll', function () {
+          if (scrollRaf) cancelAnimationFrame(scrollRaf);
+          scrollRaf = requestAnimationFrame(function () {
+            const w = trackEl.clientWidth;
+            if (!w) return;
+            const idx = Math.max(0, Math.round(trackEl.scrollLeft / w));
+            setActiveThumb(idx);
+          });
+        }, { passive: true });
+      }
+
+      if (thumbsEl) {
+        thumbsEl.addEventListener('click', function (e) {
+          const btn = e.target && e.target.closest ? e.target.closest('.boots-prod-modal-thumb') : null;
+          if (!btn) return;
+          const idx = Number(btn.getAttribute('data-idx') || 0);
+          setActiveThumb(idx);
+          if (trackEl) {
+            trackEl.scrollTo({ left: idx * trackEl.clientWidth, behavior: 'smooth' });
+          }
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+      }
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
         }
       });
     }
