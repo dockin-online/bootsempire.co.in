@@ -221,7 +221,11 @@
       let slideStartTime = Date.now();
       let isPaused = false;
       let isDragging = false;
+      let isTouchActive = false;
+      let gestureLock = null;
       let startX = 0;
+      let startY = 0;
+      let dragStartX = 0;
       let currentX = 0;
       const dragThreshold = 40;
 
@@ -284,18 +288,19 @@
         });
       });
 
-      function handleDragStart(pageX) {
+      function handleDragStart(clientX) {
         isDragging = true;
         isPaused = true;
-        startX = pageX;
-        currentX = pageX;
+        startX = clientX;
+        dragStartX = clientX;
+        currentX = clientX;
         track.classList.add('is-grabbing');
       }
 
-      function handleDragMove(pageX) {
+      function handleDragMove(clientX) {
         if (!isDragging) return;
-        currentX = pageX;
-        const diff = currentX - startX;
+        currentX = clientX;
+        const diff = currentX - dragStartX;
         const baseOffset = -(currentIndex * (100 / totalSlides));
         const containerWidth = container.offsetWidth || window.innerWidth || 1;
         const percentDiff = (diff / containerWidth) * (100 / totalSlides);
@@ -306,7 +311,7 @@
         if (!isDragging) return;
         isDragging = false;
         track.classList.remove('is-grabbing');
-        const diff = currentX - startX;
+        const diff = currentX - dragStartX;
 
         if (diff < -dragThreshold) {
           goToSlide((currentIndex + 1) % totalSlides);
@@ -321,24 +326,54 @@
 
       track.addEventListener('mousedown', (e) => {
         e.preventDefault();
-        handleDragStart(e.pageX);
+        handleDragStart(e.clientX);
       });
       window.addEventListener('mousemove', (e) => {
-        if (isDragging) handleDragMove(e.pageX);
+        if (isDragging) handleDragMove(e.clientX);
       });
       window.addEventListener('mouseup', () => {
         if (isDragging) handleDragEnd();
       });
 
       track.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) handleDragStart(e.touches[0].pageX);
+        if (e.touches.length !== 1) return;
+        isTouchActive = true;
+        gestureLock = null;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        currentX = startX;
       }, { passive: true });
       track.addEventListener('touchmove', (e) => {
-        if (isDragging && e.touches.length === 1) handleDragMove(e.touches[0].pageX);
+        if (!isTouchActive || gestureLock === 'vertical' || e.touches.length !== 1) return;
+        const touch = e.touches[0];
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+
+        if (gestureLock === null) {
+          if (Math.abs(dx) <= 12 && Math.abs(dy) <= 12) return;
+          if (Math.abs(dy) >= Math.abs(dx)) {
+            gestureLock = 'vertical';
+            return;
+          }
+          if (Math.abs(dx) > Math.abs(dy) * 1.4 && Math.abs(dx) > 14) {
+            gestureLock = 'horizontal';
+            handleDragStart(touch.clientX);
+          } else {
+            return;
+          }
+        }
+
+        if (gestureLock === 'horizontal' && isDragging) {
+          handleDragMove(touch.clientX);
+        }
       }, { passive: true });
-      track.addEventListener('touchend', () => {
+      function handleTouchEnd() {
+        isTouchActive = false;
+        gestureLock = null;
         if (isDragging) handleDragEnd();
-      });
+      }
+      track.addEventListener('touchend', handleTouchEnd, { passive: true });
+      track.addEventListener('touchcancel', handleTouchEnd, { passive: true });
 
       goToSlide(0);
       requestAnimationFrame(animateProgress);
@@ -459,7 +494,11 @@
 
         // Draggable / Slideable interaction
         let isPointerDown = false;
-        let startPointerX = 0;
+        let gestureLock = null;
+        let isHorizontalDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let dragBaseX = 0;
         let startTranslateX = 0;
         let currentTranslateX = 0;
         let hasMoved = false;
@@ -478,14 +517,10 @@
           return 0;
         }
 
-        function onPointerDown(e) {
-          if (e.button && e.button !== 0) return;
-          if (e.type === 'mousedown') {
-            e.preventDefault();
-          }
-          isPointerDown = true;
-          hasMoved = false;
-          startPointerX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0].clientX) || 0;
+        function beginHorizontalDrag(clientX) {
+          if (isHorizontalDragging) return;
+          isHorizontalDragging = true;
+          dragBaseX = clientX;
           startTranslateX = getTrackTranslateX();
           currentTranslateX = startTranslateX;
 
@@ -494,20 +529,57 @@
           wrapper.classList.add('is-dragging');
         }
 
-        function onPointerMove(e) {
-          if (!isPointerDown) return;
-          const clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0].clientX) || 0;
-          const deltaX = clientX - startPointerX;
-          if (Math.abs(deltaX) > 3) {
-            hasMoved = true;
+        function onPointerDown(e) {
+          if (e.button && e.button !== 0) return;
+          if (e.type === 'mousedown') {
+            e.preventDefault();
           }
-          currentTranslateX = startTranslateX + deltaX;
-          track.style.setProperty('transform', 'translateX(' + currentTranslateX + 'px)', 'important');
+          const pt = e.touches ? e.touches[0] : e;
+          if (!pt) return;
+          isPointerDown = true;
+          hasMoved = false;
+          gestureLock = null;
+          isHorizontalDragging = false;
+          startX = pt.clientX;
+          startY = pt.clientY;
+        }
+
+        function onPointerMove(e) {
+          if (!isPointerDown || gestureLock === 'vertical') return;
+          const pt = e.touches ? e.touches[0] : e;
+          if (!pt) return;
+
+          const dx = pt.clientX - startX;
+          const dy = pt.clientY - startY;
+
+          if (gestureLock === null) {
+            if (Math.abs(dx) <= 12 && Math.abs(dy) <= 12) return;
+            if (Math.abs(dy) >= Math.abs(dx)) {
+              gestureLock = 'vertical';
+              return;
+            }
+            if (Math.abs(dx) > Math.abs(dy) * 1.4 && Math.abs(dx) > 14) {
+              gestureLock = 'horizontal';
+              beginHorizontalDrag(pt.clientX);
+            } else {
+              return;
+            }
+          }
+
+          if (gestureLock === 'horizontal') {
+            if (!isHorizontalDragging) beginHorizontalDrag(pt.clientX);
+            hasMoved = true;
+            currentTranslateX = startTranslateX + (pt.clientX - dragBaseX);
+            track.style.setProperty('transform', 'translateX(' + currentTranslateX + 'px)', 'important');
+          }
         }
 
         function onPointerUp() {
           if (!isPointerDown) return;
           isPointerDown = false;
+          gestureLock = null;
+          if (!isHorizontalDragging) return;
+          isHorizontalDragging = false;
           wrapper.classList.remove('is-dragging');
 
           const halfWidth = content1.offsetWidth || 1;
@@ -1267,6 +1339,108 @@
         const isOpen = grid.classList.toggle('is-open');
         toggleBtn.classList.toggle('is-open', isOpen);
         toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
+  });
+
+  // -------------------------------------------------------------
+  // Component 16: Limited Edition Lightbox
+  // -------------------------------------------------------------
+  BootsTemplate.registerComponent('limitedEditionLightbox', {
+    init: function () {
+      if (document._bootsLeLightboxInit) return;
+      if (!document.querySelector('.boots-le-card')) return;
+      document._bootsLeLightboxInit = true;
+
+      let overlay = document.getElementById('boots-le-lightbox');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'boots-le-lightbox';
+        overlay.className = 'boots-le-lightbox';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.setAttribute('aria-labelledby', 'boots-le-lightbox-model');
+        overlay.innerHTML =
+          '<div class="boots-le-lightbox-dialog">' +
+            '<button type="button" class="boots-le-lightbox-close" aria-label="Close">&times;</button>' +
+            '<img class="boots-le-lightbox-img" src="" alt="" />' +
+            '<div class="boots-le-lightbox-brand"></div>' +
+            '<div id="boots-le-lightbox-model" class="boots-le-lightbox-model"></div>' +
+            '<a class="boots-le-lightbox-cta" href="/shop/football-boots">Shop Collection</a>' +
+          '</div>';
+        document.body.appendChild(overlay);
+      }
+
+      const closeBtn = overlay.querySelector('.boots-le-lightbox-close');
+      const imgEl = overlay.querySelector('.boots-le-lightbox-img');
+      const brandEl = overlay.querySelector('.boots-le-lightbox-brand');
+      const modelEl = overlay.querySelector('.boots-le-lightbox-model');
+      const ctaEl = overlay.querySelector('.boots-le-lightbox-cta');
+
+      let prevOverflow = '';
+      let lastTrigger = null;
+
+      function openLightbox(card) {
+        const cardImg = card.querySelector('.boots-le-img img') || card.querySelector('img');
+        const cardBrand = card.querySelector('.boots-le-brand');
+        const cardModel = card.querySelector('.boots-le-model');
+
+        const brand = cardBrand ? cardBrand.textContent.trim() : '';
+        const model = cardModel ? cardModel.textContent.trim() : '';
+        const src = cardImg ? (cardImg.currentSrc || cardImg.getAttribute('src') || '') : '';
+        const alt = (cardImg && cardImg.getAttribute('alt')) || [brand, model].filter(Boolean).join(' ') || 'Limited Edition Boot';
+        const href = card.getAttribute('href') || '/shop/football-boots';
+
+        if (imgEl) {
+          imgEl.src = src;
+          imgEl.alt = alt;
+        }
+        if (brandEl) brandEl.textContent = brand;
+        if (modelEl) modelEl.textContent = model;
+        if (ctaEl) ctaEl.setAttribute('href', href);
+
+        lastTrigger = card;
+        prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        if (!overlay.classList.contains('is-open')) return;
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = prevOverflow;
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+        lastTrigger = null;
+      }
+
+      document.addEventListener('click', function (e) {
+        const card = e.target && e.target.closest ? e.target.closest('.boots-le-card') : null;
+        if (!card) return;
+        e.preventDefault();
+        openLightbox(card);
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeLightbox);
+      }
+
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+          closeLightbox();
+        }
       });
     }
   });
