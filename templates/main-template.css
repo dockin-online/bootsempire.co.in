@@ -3625,7 +3625,7 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   grid-template-columns: repeat(5, 1fr) !important;
   gap: 20px !important;
   width: 100% !important;
-  margin-top: 24px !important;
+  margin-top: 0 !important;
 }
 
 .boots-surface-card {
