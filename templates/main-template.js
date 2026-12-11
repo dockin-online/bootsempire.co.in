@@ -90,9 +90,7 @@
       const singleSet = `
         <span class="boots-ticker-item">Worldwide Shipping</span>
         <span class="boots-ticker-dot">&bull;</span>
-        <a class="boots-ticker-item boots-ticker-link" href="https://instagram.com/bootsempire10" target="_blank" rel="noopener">Join Boots Empire Community.</a>
-        <span class="boots-ticker-dot">&bull;</span>
-        <span class="boots-ticker-item">Trusted by more than 10,000+ players</span>
+        <span class="boots-ticker-item">Trusted by 30,000+ players</span>
         <span class="boots-ticker-dot">&bull;</span>
       `;
       const fullSet = singleSet.repeat(4);
@@ -268,7 +266,7 @@
         const offset = -(currentIndex * (100 / totalSlides));
         track.style.transform = `translateX(${offset}%)`;
 
-        updateTexts(currentIndex);
+        // static centered hero overlay
 
         progressBars.forEach((bar, i) => {
           bar.classList.toggle('active', i === currentIndex);

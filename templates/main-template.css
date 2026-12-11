@@ -3354,3 +3354,132 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   flex-shrink: 0 !important;
   position: relative !important;
 }
+
+
+/* Navbar Logo fixed sizing across all 3 breakpoints */
+.boots-navbar-container [data-framer-name="Logo"],
+.boots-navbar-container a.framer-7pxmnn {
+  width: 133px !important;
+  min-width: 133px !important;
+  height: 35px !important;
+  flex: none !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+.boots-navbar-container [data-framer-name="Logo"] .framer-121c59h {
+  width: 133px !important;
+  height: 35px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Announcement bar #3AA63A */
+.boots-announcement-bar,
+#boots-template-announcement-bar {
+  background-color: #3AA63A !important;
+}
+
+/* Choose a Brand grid: 1x6 on Desktop, 3x2 on Mobile/Tablet */
+@media (min-width: 1200px) {
+  .framer-gs3171 {
+    display: grid !important;
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 15px !important;
+    width: 100% !important;
+  }
+  .framer-gs3171 > * {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .framer-gs3171 {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  .framer-gs3171 > * {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+/* Redesigned Hero Slideshow (600px desktop, 400px tab/mob, centered Zing Rust title + Order Now) */
+@media (min-width: 1200px) {
+  .boots-hero-slideshow,
+  .framer-1l4j1oo.boots-hero-slideshow {
+    height: 600px !important;
+    min-height: 600px !important;
+    max-height: 600px !important;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .boots-hero-slideshow,
+  .framer-1l4j1oo.boots-hero-slideshow {
+    height: 400px !important;
+    min-height: 400px !important;
+    max-height: 400px !important;
+  }
+}
+
+.boots-hero-slideshow .framer-1i2x9j2 {
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 20px !important;
+}
+
+.boots-hero-center-overlay {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 22px !important;
+  position: relative !important;
+  z-index: 3 !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+.boots-hero-zing-title {
+  font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
+  font-size: clamp(34px, 4.8vw, 64px) !important;
+  line-height: 1.06 !important;
+  font-weight: 400 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45) !important;
+}
+
+.boots-hero-order-btn {
+  background-color: #ffffff !important;
+  border-radius: 100px !important;
+  padding: 14px 32px !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18) !important;
+  transition: transform 0.16s ease, opacity 0.16s ease !important;
+}
+
+.boots-hero-order-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.boots-hero-order-btn .framer-8b0p76 p,
+.boots-hero-order-btn p.framer-text {
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  color: #000000 !important;
+  --framer-text-color: #000000 !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}

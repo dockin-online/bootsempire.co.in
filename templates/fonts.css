@@ -58,3 +58,12 @@
 @font-face { font-family: "Google Sans Placeholder"; src: local("Arial"); ascent-override: 95.12%; descent-override: 28.16%; line-gap-override: 0.00%; size-adjust: 101.55%; font-display: swap; }
 
 @font-face { font-family: "Inter Placeholder"; src: local("Arial"); ascent-override: 89.79%; descent-override: 22.36%; line-gap-override: 0.00%; size-adjust: 107.89%; font-display: swap; }
+
+
+@font-face {
+  font-family: 'Zing Rust Demo';
+  src: url('/assets/zing-rust-demo-base.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

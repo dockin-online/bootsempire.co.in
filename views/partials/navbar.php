@@ -12,12 +12,7 @@
               </div>
             </div>
           </a>
-          <div class="framer-r2gy44" data-framer-name="Search Bar" style="background-color:var(--token-e6cdb756-98c6-45d1-a6b0-9869dc9734d6, rgb(243, 243, 245));border-radius:10px;opacity:1">
-            <div class="framer-1ybcuuw" data-framer-component-type="RichTextContainer" style="transform:none;opacity:1">
-              <p class="framer-text framer-styles-preset-1qa0z45" data-styles-preset="wCKg7y1z6" dir="auto" style="color:var(--token-820852dc-8bbf-4e22-b9f2-11a31d111e02, rgb(184, 184, 184))">Search…</p>
-            </div>
-            <div class="framer-5ooaw framer-7s4sdv" style="--szd5nr:var(--token-820852dc-8bbf-4e22-b9f2-11a31d111e02, rgb(184, 184, 184));opacity:1"></div>
-          </div>
+          
           <div class="framer-1pwjjn1-container" style="opacity:1">
             <a class="framer-wetnG framer-wa64e framer-ulqofz framer-v-fbq14q framer-vxg36d boots-ig-order-btn" data-border="true" data-framer-name="IG Desktop" href="https://wa.me/918826524723" target="_blank" style="--border-bottom-width:1px;--border-color:rgb(149, 124, 214);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:var(--token-2792bf1b-a665-46b2-aa9c-8a03d5378a5c, rgb(255, 255, 255));border-radius:30px;opacity:1"><div class="framer-184bgm4" data-framer-component-type="RichTextContainer" style="transform:none;opacity:1"><p class="framer-text framer-styles-preset-jm1fxj" data-styles-preset="jHZzQ3giB" dir="auto"><span data-text-fill="true" class="framer-text boots-ig-gradient-text">Order Now</span></p></div><div class="framer-1qwuz5l boots-ig-icon-desktop" data-framer-name="Image" style="opacity:1"><div style="position:absolute;border-radius:inherit;top:0;right:0;bottom:0;left:0" data-framer-background-image-wrapper="true"><img decoding="auto" width="132" height="132" src="/assets/media/shared/instagram-order.svg" alt="" style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:cover"></div></div></a>
           </div>
