@@ -4901,3 +4901,5 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
     font-size: 11px !important;
   }
 }
+
+.boots-le-lightbox:not(.is-open) { display: none !important; }
