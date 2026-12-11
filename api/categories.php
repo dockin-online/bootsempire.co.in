@@ -59,14 +59,27 @@ foreach ($res['docs'] ?? [] as $doc) {
     }
 
     $menuImage = !empty($doc['menuImage']) ? boots_media_url($doc['menuImage']) : '';
-    if ($menuImage === '' && $parentId === 0) {
+    if ($menuImage === '') {
         $fallbackMenuImages = [
             'football-boots' => '/assets/media/home/limited%20edition/1.avif',
             'retro-boots'    => '/assets/media/home/limited%20edition/4.avif',
             'gloves'         => '/assets/media/home/surfaces/fg.avif',
             'accessories'    => '/assets/media/home/surfaces/tf.avif',
         ];
-        $menuImage = $fallbackMenuImages[$slug] ?? '';
+        if (isset($fallbackMenuImages[$slug])) {
+            $menuImage = $fallbackMenuImages[$slug];
+        } else {
+            $samplePool = [
+                '/assets/media/home/limited%20edition/1.avif',
+                '/assets/media/home/limited%20edition/2.avif',
+                '/assets/media/home/limited%20edition/3.avif',
+                '/assets/media/home/limited%20edition/4.avif',
+                '/assets/media/home/limited%20edition/5.avif',
+                '/assets/media/home/limited%20edition/6.avif',
+            ];
+            $idx = abs(crc32($slug)) % count($samplePool);
+            $menuImage = $samplePool[$idx];
+        }
     }
 
     $items[] = [
