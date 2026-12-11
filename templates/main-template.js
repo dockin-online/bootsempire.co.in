@@ -210,7 +210,7 @@
       const isLive = window.location.protocol === 'http:' || window.location.protocol === 'https:';
 
       const slideData = [
-        { title: "Your game\ndeserves best\ncleats." },
+        { title: "Your game\ndeserves best cleats" },
         { title: "Step into\nconfidence" },
         { title: "Find your\nperfect pair" }
       ];
@@ -415,44 +415,7 @@
         updateControls();
       });
 
-      // Surface Section 3D Card Flip (Info "i" Button & Back Button)
-      const surfaceSection = document.querySelector('.framer-kzkek7[data-framer-name="Surface Section"]');
-      if (surfaceSection) {
-        const cards = surfaceSection.querySelectorAll('.framer-bXZo0');
-        cards.forEach(function (card) {
-          const infoBtn = card.querySelector('.framer-cnojq3, [data-framer-name="Info Button"]');
-          const backBtn = card.querySelector('.boots-surface-back-btn, .framer-o8eb83, [data-framer-name="Close Button"]');
 
-          if (infoBtn) {
-            infoBtn.addEventListener('click', function (e) {
-              e.preventDefault();
-              e.stopPropagation();
-              e.stopImmediatePropagation();
-              card.classList.add('is-flipped');
-              card.classList.add('show-info');
-            });
-          }
-
-          if (backBtn) {
-            backBtn.addEventListener('click', function (e) {
-              e.preventDefault();
-              e.stopPropagation();
-              e.stopImmediatePropagation();
-              card.classList.remove('is-flipped');
-              card.classList.remove('show-info');
-            });
-          }
-
-          card.addEventListener('click', function (e) {
-            if (card.classList.contains('is-flipped') || card.classList.contains('show-info')) {
-              if (!e.target.closest('.boots-surface-back-btn, .framer-o8eb83')) {
-                e.preventDefault();
-                e.stopPropagation();
-              }
-            }
-          });
-        });
-      }
     }
   });
 
