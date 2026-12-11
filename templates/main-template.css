@@ -4861,3 +4861,43 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   flex: none !important;
   display: block !important;
 }
+
+/* Batch 5: Single 1px border on Brand cards + Reviews 4.9/5 pill on right */
+.framer-gs3171 > a.boots-brand-card::after {
+  display: none !important;
+  content: none !important;
+}
+.framer-gs3171 > a.boots-brand-card {
+  border: 1px solid #d4d4d4 !important;
+}
+
+.boots-reviews-header {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 12px !important;
+}
+
+@media (max-width: 809.98px) {
+  .boots-reviews-pill {
+    padding: 10px 14px !important;
+    gap: 10px !important;
+    border-radius: 14px !important;
+    flex-shrink: 0 !important;
+  }
+  .boots-reviews-score {
+    font-size: 24px !important;
+  }
+  .boots-reviews-score span {
+    font-size: 14px !important;
+  }
+  .boots-reviews-stars svg {
+    width: 12px !important;
+    height: 12px !important;
+  }
+  .boots-reviews-count {
+    font-size: 11px !important;
+  }
+}
