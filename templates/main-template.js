@@ -1035,6 +1035,12 @@
       if (!menuOverlay._bootsNavInit) {
         menuOverlay._bootsNavInit = true;
         closeBtn.addEventListener('click', closeMenu);
+      menuOverlay.querySelectorAll('.boots-mobile-footer-link').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.stopPropagation();
+          closeMenu();
+        });
+      });
         backdrop.addEventListener('click', closeMenu);
         backBtn.addEventListener('click', function () {
           if (navStack.length > 1) {
