@@ -1040,7 +1040,6 @@
           e.stopPropagation();
           const href = link.getAttribute('href');
           const target = link.getAttribute('target');
-          closeMenu();
           if (href && target !== '_blank') {
             e.preventDefault();
             window.location.assign(href);
