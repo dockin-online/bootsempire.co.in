@@ -3948,3 +3948,479 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   color: #ffffff !important;
   --framer-text-color: #ffffff !important;
 }
+
+/* =============================================================
+ * Uniform Section Gaps, Order Now Button, Surface Rotation + Arrow,
+ * Mobile View Surface Guide Toggle, Limited Edition Off-White Cards,
+ * Boots Made by Us Header, Reviews Pill Header, Community Banner
+ * ============================================================= */
+
+/* Uniform section spacing (fix extreme/uneven gaps) */
+.framer-zH5Qi .framer-1i520t1,
+.framer-zH5Qi [data-framer-name="Main Container"],
+.framer-zH5Qi > div {
+  gap: 44px !important;
+}
+
+@media (max-width: 1199.98px) {
+  .framer-zH5Qi .framer-1i520t1,
+  .framer-zH5Qi [data-framer-name="Main Container"],
+  .framer-zH5Qi > div {
+    gap: 32px !important;
+  }
+}
+
+[data-framer-name="Brands Section"],
+.framer-iai5ss {
+  padding-top: 24px !important;
+}
+
+.boots-surface-guide-section {
+  padding: 0 !important;
+  margin-top: -20px !important;
+}
+
+@media (max-width: 1199.98px) {
+  .boots-surface-guide-section {
+    margin-top: -14px !important;
+  }
+}
+
+/* Hero Order Now button matching original Shop Now (framer-LPINf) */
+.boots-hero-order-btn {
+  background-color: #ffffff !important;
+  border-radius: 15px !important;
+  padding: 15px 22px !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+}
+
+.boots-hero-order-btn .framer-8b0p76 p,
+.boots-hero-order-btn p.framer-text {
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  color: #000000 !important;
+  --framer-text-color: #000000 !important;
+  line-height: 1.2 !important;
+}
+
+/* Rotate soleplates 180deg from previous (-90deg -> 90deg) + circular right-arrow */
+.boots-surface-sole-wrap img {
+  transform: rotate(90deg) !important;
+}
+
+.boots-surface-arrow {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background-color: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-top: 8px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+}
+
+.boots-surface-arrow svg {
+  width: 16px !important;
+  height: 16px !important;
+  display: block !important;
+}
+
+/* Mobile/Tablet View Surface Guide toggle button */
+.boots-surface-guide-toggle {
+  display: none !important;
+}
+
+@media (max-width: 1199.98px) {
+  .boots-surface-guide-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 260px !important;
+    margin: 0 auto 14px !important;
+    padding: 12px 20px !important;
+    border-radius: 999px !important;
+    border: 1px solid #d4d4d4 !important;
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+  }
+
+  .boots-surface-guide-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .boots-surface-guide-toggle .boots-chevron {
+    width: 18px !important;
+    height: 18px !important;
+    transition: transform 0.2s ease !important;
+  }
+
+  .boots-surface-guide-toggle.is-open .boots-chevron {
+    transform: rotate(180deg) !important;
+  }
+
+  #boots-surface-guide-grid {
+    display: none !important;
+    width: 100% !important;
+  }
+
+  #boots-surface-guide-grid.is-open {
+    display: grid !important;
+  }
+}
+
+/* Shop from Limited Edition off-white cards (brand in Google Sans + 1-word silo in Zing Rust) */
+.boots-le-slide {
+  width: 340px !important;
+}
+
+@media (max-width: 809.98px) {
+  .boots-le-slide {
+    width: 270px !important;
+  }
+}
+
+.boots-le-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: #F6F6F6 !important;
+  border: 1px solid #EAEAEA !important;
+  border-radius: 18px !important;
+  padding: 18px !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.boots-le-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+.boots-le-top {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+}
+
+.boots-le-badge {
+  background-color: #111111 !important;
+  color: #ffffff !important;
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  line-height: 1.2 !important;
+}
+
+.boots-le-num {
+  font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+  color: rgba(0, 0, 0, 0.12) !important;
+}
+
+.boots-le-img {
+  width: 100% !important;
+  height: 210px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 10px 0 !important;
+}
+
+.boots-le-img img {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+.boots-le-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+}
+
+.boots-le-brand {
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  color: #666666 !important;
+  text-transform: uppercase !important;
+}
+
+.boots-le-model {
+  font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
+  font-size: 28px !important;
+  font-weight: 400 !important;
+  line-height: 1.05 !important;
+  color: #111111 !important;
+  text-transform: uppercase !important;
+}
+
+/* Zing Section Titles (Boots Made by Us & Our Reviews) */
+.boots-zing-section-title {
+  font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
+  font-size: clamp(32px, 3.6vw, 48px) !important;
+  font-weight: 400 !important;
+  line-height: 1.05 !important;
+  color: #111111 !important;
+  margin: 0 !important;
+  text-align: left !important;
+  text-transform: uppercase !important;
+}
+
+.boots-green-accent {
+  color: #3AA63A !important;
+}
+
+.boots-made-header .framer-31qi2g {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+}
+
+.boots-section-sub {
+  margin: 0 !important;
+  text-align: left !important;
+}
+
+/* Boots Made by Us card text styling (Zing + Google Sans) */
+[data-framer-name="Boots Production Section"] .framer-m9nwh9 p {
+  font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  text-transform: uppercase !important;
+}
+
+[data-framer-name="Boots Production Section"] .framer-f7n2va p {
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 13px !important;
+}
+
+/* Our Reviews header + black rating pill */
+.boots-reviews-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+}
+
+.boots-reviews-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  background-color: #0B0B0B !important;
+  border-radius: 16px !important;
+  padding: 12px 22px !important;
+  box-sizing: border-box !important;
+}
+
+.boots-reviews-score {
+  font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
+  font-size: 32px !important;
+  line-height: 1 !important;
+  color: #ffffff !important;
+}
+
+.boots-reviews-score span {
+  font-size: 18px !important;
+  color: #b5b5b5 !important;
+}
+
+.boots-reviews-right {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+}
+
+.boots-reviews-stars {
+  display: flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+}
+
+.boots-reviews-stars svg {
+  width: 15px !important;
+  height: 15px !important;
+  display: block !important;
+}
+
+.boots-reviews-count {
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #ffffff !important;
+  line-height: 1.2 !important;
+}
+
+/* Community Banner (all pages, footer, 404) */
+.boots-community-card-container {
+  width: 100% !important;
+  max-width: 1600px !important;
+  margin: 0 auto !important;
+  padding: 0 30px !important;
+  box-sizing: border-box !important;
+}
+
+.boots-community-banner {
+  width: 100% !important;
+  background: linear-gradient(160deg, rgb(178, 220, 95) 0%, rgb(58, 166, 58) 52.25%, rgb(58, 166, 58) 56.31%, rgba(178, 220, 95, 0.6) 100%) !important;
+  border-radius: 20px !important;
+  padding: 30px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 24px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.boots-comm-top {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+}
+
+.boots-comm-heading {
+  font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
+  font-size: clamp(28px, 3.2vw, 44px) !important;
+  font-weight: 400 !important;
+  line-height: 1.06 !important;
+  letter-spacing: 0.02em !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  text-align: left !important;
+}
+
+.boots-comm-badge {
+  width: 100px !important;
+  height: 100px !important;
+  min-width: 100px !important;
+  flex-shrink: 0 !important;
+}
+
+.boots-comm-badge img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.boots-comm-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.boots-comm-list li {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  color: #ffffff !important;
+  line-height: 1.3 !important;
+}
+
+.boots-comm-list li svg {
+  width: 24px !important;
+  height: 24px !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+.boots-comm-cta {
+  width: 100% !important;
+  background-color: rgba(255, 255, 255, 0.25) !important;
+  border-radius: 118px !important;
+  padding: 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  color: #ffffff !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.16s ease !important;
+}
+
+.boots-comm-cta:hover {
+  background-color: rgba(255, 255, 255, 0.34) !important;
+}
+
+@media (max-width: 1199.98px) {
+  .boots-community-card-container {
+    padding: 0 15px !important;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .boots-community-banner {
+    padding: 24px !important;
+    gap: 15px !important;
+  }
+  .boots-comm-heading {
+    font-size: 24px !important;
+  }
+  .boots-comm-badge {
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px !important;
+  }
+  .boots-comm-list {
+    gap: 6px !important;
+  }
+  .boots-comm-list li {
+    font-size: 14px !important;
+  }
+  .boots-comm-list li svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  .boots-comm-cta {
+    padding: 12px !important;
+    font-size: 15px !important;
+  }
+}
+
+/* Show Boots Made by Us carousel arrows on mobile/tablet too */
+[data-framer-name="Boots Production Section"] fieldset.framer--carousel-controls {
+  display: flex !important;
+  z-index: 10 !important;
+  padding: 0 8px !important;
+}
+[data-framer-name="Boots Production Section"] fieldset.framer--carousel-controls button {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+}

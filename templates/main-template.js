@@ -210,7 +210,7 @@
       const isLive = window.location.protocol === 'http:' || window.location.protocol === 'https:';
 
       const slideData = [
-        { title: "Your game\ndeserves best cleats" },
+        { title: "Your game\nneeds best cleats" },
         { title: "Step into\nconfidence" },
         { title: "Find your\nperfect pair" }
       ];
@@ -567,6 +567,84 @@
 
       const isDesktop = (window.innerWidth || document.documentElement.clientWidth) >= 1200;
 
+      function ensureVideoSrc(video) {
+        if (!video.getAttribute('src') && video.dataset && video.dataset.src) {
+          video.src = video.dataset.src;
+        }
+      }
+
+      function playCenteredVideoOnMobile() {
+        if ((window.innerWidth || document.documentElement.clientWidth) >= 1200) return;
+        const viewport = section.querySelector('.framer--carousel') || section;
+        const viewportRect = viewport.getBoundingClientRect();
+        const viewportCenter = viewportRect.left + viewportRect.width / 2;
+
+        let closestCard = null;
+        let minDistance = Infinity;
+
+        videoCards.forEach(function (card) {
+          const rect = card.getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0) return;
+          const cardCenter = rect.left + rect.width / 2;
+          const distance = Math.abs(cardCenter - viewportCenter);
+          if (distance < minDistance) {
+            minDistance = distance;
+            closestCard = card;
+          }
+        });
+
+        if (!closestCard) return;
+
+        videoCards.forEach(function (card) {
+          const v = card.querySelector('video');
+          if (!v) return;
+          if (card === closestCard) {
+            ensureVideoSrc(v);
+            v.muted = true;
+            if (v.paused) {
+              v.play().catch(function () { });
+            }
+          } else if (!v.paused) {
+            v.pause();
+          }
+        });
+      }
+
+      if (!section._bootsVideoCarouselInit) {
+        section._bootsVideoCarouselInit = true;
+        const carousel = section.querySelector('.framer--carousel');
+        const prevBtn = section.querySelector('button[aria-label="Previous"]');
+        const nextBtn = section.querySelector('button[aria-label="Next"]');
+        let scrollSettleTimer = null;
+
+        function schedulePlayCenteredVideo() {
+          if ((window.innerWidth || document.documentElement.clientWidth) >= 1200) return;
+          if (scrollSettleTimer) clearTimeout(scrollSettleTimer);
+          scrollSettleTimer = setTimeout(function () {
+            scrollSettleTimer = null;
+            playCenteredVideoOnMobile();
+          }, 180);
+        }
+
+        if (carousel) {
+          carousel.addEventListener('scroll', schedulePlayCenteredVideo, { passive: true });
+          carousel.addEventListener('scrollend', function () {
+            if (scrollSettleTimer) {
+              clearTimeout(scrollSettleTimer);
+              scrollSettleTimer = null;
+            }
+            playCenteredVideoOnMobile();
+          }, { passive: true });
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', schedulePlayCenteredVideo);
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', schedulePlayCenteredVideo);
+        }
+      }
+
       videoCards.forEach(function (card, idx) {
         if (card._bootsVideoInit) return;
         card._bootsVideoInit = true;
@@ -574,17 +652,12 @@
         const video = card.querySelector('video');
         if (!video) return;
 
-        function ensureVideoSrc() {
-          if (!video.getAttribute('src') && video.dataset && video.dataset.src) {
-            video.src = video.dataset.src;
-          }
-        }
         if ('IntersectionObserver' in window) {
           const io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
               if (entry.isIntersecting) {
                 if (isDesktop || idx === 0) {
-                  ensureVideoSrc();
+                  ensureVideoSrc(video);
                   video.muted = true;
                   video.play().then(updatePlayState).catch(function () { });
                 }
@@ -706,7 +779,7 @@
                 }
               });
             }
-            ensureVideoSrc();
+            ensureVideoSrc(video);
             video.muted = true;
             video.play().then(updatePlayState).catch(function () { });
           } else {
@@ -1177,6 +1250,24 @@
         const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
         if (a) prefetchUrl(a.getAttribute('href'));
       }, { passive: true, capture: true });
+    }
+  });
+
+  // -------------------------------------------------------------
+  // Component 15: Surface Guide Toggle
+  // -------------------------------------------------------------
+  BootsTemplate.registerComponent('surfaceGuideToggle', {
+    init: function () {
+      const toggleBtn = document.getElementById('boots-surface-guide-toggle');
+      const grid = document.getElementById('boots-surface-guide-grid');
+      if (!toggleBtn || !grid || toggleBtn._bootsSurfaceGuideInit) return;
+      toggleBtn._bootsSurfaceGuideInit = true;
+
+      toggleBtn.addEventListener('click', function () {
+        const isOpen = grid.classList.toggle('is-open');
+        toggleBtn.classList.toggle('is-open', isOpen);
+        toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
     }
   });
 
