@@ -3483,3 +3483,106 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   margin: 0 !important;
   line-height: 1.2 !important;
 }
+
+
+/* Force crisp 133x35 Navbar Logo SVG across all 3 breakpoints */
+.boots-navbar-container [data-framer-name="Logo"],
+.boots-navbar-container a.framer-7pxmnn,
+.boots-navbar-container [data-framer-name="Logo"] .framer-121c59h,
+.boots-navbar-container [data-framer-name="Logo"] .svgContainer,
+.boots-navbar-container [data-framer-name="Logo"] svg {
+  width: 133px !important;
+  min-width: 133px !important;
+  max-width: 133px !important;
+  height: 35px !important;
+  min-height: 35px !important;
+  max-height: 35px !important;
+  display: block !important;
+  flex: none !important;
+  flex-shrink: 0 !important;
+}
+
+/* Top section spacing above Choose a Brand */
+[data-framer-name="Brands Section"],
+.framer-iai5ss {
+  padding-top: 40px !important;
+}
+
+/* Choose a Brand cards: Zing Rust font, uniform row height, clean wrapping */
+.framer-gs3171 {
+  align-items: stretch !important;
+}
+
+.framer-gs3171 > a,
+.framer-gs3171 > a .ssr-variant,
+.framer-gs3171 > a .framer-l6cov2,
+.framer-gs3171 [data-framer-name="Link Container"] {
+  height: 100% !important;
+  min-height: 82px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+.framer-gs3171 [data-framer-name="Link Container"] {
+  padding: 14px 10px !important;
+}
+
+.framer-gs3171 [data-framer-name="Link Container"] p,
+.framer-gs3171 [data-framer-name="Link Container"] .framer-text {
+  font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 20px !important;
+  line-height: 1.15 !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  text-align: center !important;
+}
+
+@media (max-width: 809.98px) {
+  .framer-gs3171 [data-framer-name="Link Container"] {
+    min-height: 74px !important;
+    padding: 10px 8px !important;
+  }
+  .framer-gs3171 [data-framer-name="Link Container"] p,
+  .framer-gs3171 [data-framer-name="Link Container"] .framer-text {
+    font-size: 15px !important;
+    line-height: 1.15 !important;
+  }
+}
+
+/* Slideshow 500px on mobile/tablet, larger Zing Rust title, centered bottom progress bar, full-area swipe */
+@media (max-width: 1199.98px) {
+  .boots-hero-slideshow,
+  .framer-1l4j1oo.boots-hero-slideshow {
+    height: 500px !important;
+    min-height: 500px !important;
+    max-height: 500px !important;
+  }
+}
+
+.boots-hero-center-overlay {
+  pointer-events: none !important;
+}
+
+.boots-hero-zing-title {
+  font-size: clamp(42px, 5.5vw, 76px) !important;
+  pointer-events: none !important;
+}
+
+.boots-hero-order-btn {
+  pointer-events: auto !important;
+}
+
+.boots-hero-slideshow .framer-14103j0,
+.boots-hero-slideshow [data-framer-name="Progress Bar"] {
+  position: absolute !important;
+  bottom: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  z-index: 5 !important;
+  pointer-events: auto !important;
+}

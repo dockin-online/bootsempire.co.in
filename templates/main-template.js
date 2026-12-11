@@ -196,7 +196,7 @@
 
       const track = container.querySelector('.boots-slides-track');
       const slides = container.querySelectorAll('.boots-slide');
-      const titleEl = container.querySelector('.boots-slide-title');
+      const titleEl = container.querySelector('.boots-hero-zing-title, .boots-slide-title');
       const subtitleEl = container.querySelector('.boots-slide-subtitle');
       const buttonsContainer = container.querySelector('.boots-hero-buttons, .framer-1s3y5by');
       const shopBtn = container.querySelector('.boots-slide-shop-btn');
@@ -210,24 +210,9 @@
       const isLive = window.location.protocol === 'http:' || window.location.protocol === 'https:';
 
       const slideData = [
-        {
-          title: "NIKE Mercurial Dream Speed 006",
-          subtitle: "Designed to meet the needs of the fastest players on earth.",
-          shopLink: isLive ? "/shop/football-boots" : `${basePath}pages/football-boots/index.html`,
-          exploreLink: isLive ? "/shop/football-boots/fg/nike/mercurial" : `${basePath}pages/football-boots/fg/nike/mercurial/index.html`
-        },
-        {
-          title: "ADIDAS Predator Elite FT",
-          subtitle: "Crafted for ultimate precision and game-changing control.",
-          shopLink: isLive ? "/shop/football-boots" : `${basePath}pages/football-boots/index.html`,
-          exploreLink: isLive ? "/shop/football-boots/fg" : `${basePath}pages/football-boots/fg/index.html`
-        },
-        {
-          title: "PUMA Future 7 Ultimate",
-          subtitle: "Engineered for creative playmakers and match winners.",
-          shopLink: isLive ? "/shop/football-boots" : `${basePath}pages/football-boots/index.html`,
-          exploreLink: isLive ? "/shop/football-boots/fg" : `${basePath}pages/football-boots/fg/index.html`
-        }
+        { title: "Your game\ndeserves best\ncleats." },
+        { title: "Step into\nconfidence" },
+        { title: "Find your\nperfect pair" }
       ];
 
       let currentIndex = 0;
@@ -242,19 +227,12 @@
 
       function updateTexts(index) {
         const data = slideData[index] || slideData[0];
-        if (titleEl && subtitleEl) {
+        if (titleEl) {
           titleEl.classList.add('boots-text-transitioning');
-          subtitleEl.classList.add('boots-text-transitioning');
-          if (buttonsContainer) buttonsContainer.classList.add('boots-text-transitioning');
           setTimeout(() => {
-            titleEl.textContent = data.title;
-            subtitleEl.textContent = data.subtitle;
-            if (shopBtn && data.shopLink) shopBtn.href = data.shopLink;
-            if (exploreBtn && data.exploreLink) exploreBtn.href = data.exploreLink;
+            titleEl.innerHTML = data.title.replace(/\n/g, '<br>');
             titleEl.classList.remove('boots-text-transitioning');
-            subtitleEl.classList.remove('boots-text-transitioning');
-            if (buttonsContainer) buttonsContainer.classList.remove('boots-text-transitioning');
-          }, 200);
+          }, 180);
         }
       }
 
@@ -266,7 +244,7 @@
         const offset = -(currentIndex * (100 / totalSlides));
         track.style.transform = `translateX(${offset}%)`;
 
-        // static centered hero overlay
+        updateTexts(currentIndex);
 
         progressBars.forEach((bar, i) => {
           bar.classList.toggle('active', i === currentIndex);
