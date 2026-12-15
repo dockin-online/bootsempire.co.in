@@ -5108,3 +5108,55 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
 
 .boots-le-lightbox:not(.is-open) { display: none !important; }
 .boots-prod-modal:not(.is-open) { display: none !important; }
+
+/* Batch 6: Surface flip X button, mobile grid gap, ticker animations, Order Now Zing Rust font */
+.boots-surface-flip-back {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+}
+
+@media (max-width: 809.98px) {
+  .boots-surface-grid {
+    gap: 12px !important;
+  }
+  .boots-surface-grid > .boots-surface-card {
+    width: calc(50% - 6px) !important;
+    flex: 0 0 calc(50% - 6px) !important;
+    min-height: 320px !important;
+  }
+  .boots-surface-back {
+    padding: 14px 12px !important;
+    overflow-y: auto !important;
+  }
+}
+
+[data-framer-name="Players Section"] fieldset.framer--carousel-controls,
+[data-framer-name="Limited Edition Section"] fieldset.framer--carousel-controls,
+[data-framer-name="Boots Production Section"] fieldset.framer--carousel-controls {
+  display: none !important;
+}
+
+.boots-card-ticker-track-players {
+  animation: bootsCardTickerScroll 42s linear infinite !important;
+}
+.boots-card-ticker-track-limited {
+  animation: bootsCardTickerScroll 38s linear infinite !important;
+}
+.boots-card-ticker-track-production {
+  animation: bootsCardTickerScroll 48s linear infinite !important;
+}
+
+/* Order Now floating button: keep original design, use Zing Rust Demo heading font */
+.framer-iOpsu p.framer-text,
+.boots-ig-mobile-btn p.framer-text {
+  font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
+  font-weight: 400 !important;
+}

@@ -457,89 +457,7 @@
   // -------------------------------------------------------------
   // Auto-Rotate Carousels Component (Players, Limited Edition, Boots Production)
   // -------------------------------------------------------------
-  BootsTemplate.registerComponent('autoRotateCarousels', {
-    init: function () {
-      const sectionSelectors = [
-        '[data-framer-name="Players Section"]',
-        '[data-framer-name="Limited Edition Section"]',
-        '[data-framer-name="Boots Production Section"]'
-      ];
-
-      sectionSelectors.forEach(function (selector) {
-        const section = document.querySelector(selector);
-        if (!section) return;
-        const carousel = section.querySelector('.framer--carousel');
-        if (!carousel || carousel._bootsAutoRotateInit) return;
-        carousel._bootsAutoRotateInit = true;
-
-        let isHovered = false;
-        let isTouching = false;
-        let isDragging = false;
-        let touchResumeTimer = null;
-
-        function getOneCardStep() {
-          const children = carousel.children;
-          if (children && children.length >= 2) {
-            const diff = children[1].offsetLeft - children[0].offsetLeft;
-            if (diff > 40) return diff;
-          }
-          if (children && children.length >= 1) {
-            const w = children[0].getBoundingClientRect().width;
-            if (w > 40) return w + 15;
-          }
-          return 300;
-        }
-
-        function isPaused() {
-          if (document.hidden || isHovered || isTouching || isDragging) return true;
-          const leLightbox = document.getElementById('boots-le-lightbox');
-          if (leLightbox && leLightbox.classList.contains('is-open')) return true;
-          const prodModal = document.getElementById('boots-prod-modal');
-          if (prodModal && prodModal.classList.contains('is-open')) return true;
-          return false;
-        }
-
-        carousel.addEventListener('mouseenter', function () { isHovered = true; });
-        carousel.addEventListener('mouseleave', function () { isHovered = false; });
-
-        carousel.addEventListener('touchstart', function () {
-          isTouching = true;
-          if (touchResumeTimer) {
-            clearTimeout(touchResumeTimer);
-            touchResumeTimer = null;
-          }
-        }, { passive: true });
-
-        function handleTouchEnd() {
-          if (touchResumeTimer) clearTimeout(touchResumeTimer);
-          touchResumeTimer = setTimeout(function () {
-            isTouching = false;
-            touchResumeTimer = null;
-          }, 1500);
-        }
-
-        carousel.addEventListener('touchend', handleTouchEnd, { passive: true });
-        carousel.addEventListener('touchcancel', handleTouchEnd, { passive: true });
-
-        carousel.addEventListener('mousedown', function () { isDragging = true; });
-        window.addEventListener('mouseup', function () { isDragging = false; });
-
-        setInterval(function () {
-          if (isPaused()) return;
-          const maxScroll = carousel.scrollWidth - carousel.clientWidth;
-          if (maxScroll <= 4) return;
-
-          if (carousel.scrollLeft >= maxScroll - 8) {
-            carousel.scrollTo({ left: 0, behavior: 'smooth' });
-          } else {
-            carousel.scrollBy({ left: getOneCardStep(), behavior: 'smooth' });
-          }
-
-          if (typeof carousel._bootsOnAutoAdvance === 'function') {
-            carousel._bootsOnAutoAdvance();
-          }
-        }, 3500);
-      });
+  
     }
   });
 
@@ -704,6 +622,9 @@
 
       setupTicker('[data-framer-name="Customer Section"]', '.framer-h6dn14', 'boots-card-ticker-track-customers', 45);
       setupTicker('[data-framer-name="Reviews Section"]', '.framer-zyziam', 'boots-card-ticker-track-reviews', 55);
+      setupTicker('[data-framer-name="Players Section"]', '.boots-responsive-carousel', 'boots-card-ticker-track-players', 42);
+      setupTicker('[data-framer-name="Limited Edition Section"]', '.boots-responsive-carousel', 'boots-card-ticker-track-limited', 38);
+      setupTicker('[data-framer-name="Boots Production Section"]', '.boots-responsive-carousel', 'boots-card-ticker-track-production', 48);
     }
   });
 
