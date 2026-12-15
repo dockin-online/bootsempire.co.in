@@ -455,13 +455,6 @@
   });
 
   // -------------------------------------------------------------
-  // Auto-Rotate Carousels Component (Players, Limited Edition, Boots Production)
-  // -------------------------------------------------------------
-  
-    }
-  });
-
-  // -------------------------------------------------------------
   // Infinite Tickers Component (Customers & Reviews)
   // -------------------------------------------------------------
   BootsTemplate.registerComponent('infiniteTickers', {
