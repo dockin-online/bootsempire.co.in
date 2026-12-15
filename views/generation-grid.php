@@ -182,7 +182,7 @@ foreach ($remainingProducts as $prod) {
 #boots-prod-modal .boots-prod-modal-slide img {
   display: block;
   width: 100%;
-  max-height: 60vh;
+  max-height: 54vh;
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
@@ -219,5 +219,51 @@ foreach ($remainingProducts as $prod) {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+#boots-prod-modal .boots-prod-modal-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 14px;
+}
+#boots-prod-modal .boots-prod-modal-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #0B0B0B;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+#boots-prod-modal .boots-prod-modal-cta:hover {
+  background: #1a1a1a;
+  transform: translateY(-1px);
+}
+#boots-prod-modal .boots-prod-modal-cta-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #3AA63A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+#boots-prod-modal .boots-prod-modal-cta-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 </style>

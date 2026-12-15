@@ -455,6 +455,95 @@
   });
 
   // -------------------------------------------------------------
+  // Auto-Rotate Carousels Component (Players, Limited Edition, Boots Production)
+  // -------------------------------------------------------------
+  BootsTemplate.registerComponent('autoRotateCarousels', {
+    init: function () {
+      const sectionSelectors = [
+        '[data-framer-name="Players Section"]',
+        '[data-framer-name="Limited Edition Section"]',
+        '[data-framer-name="Boots Production Section"]'
+      ];
+
+      sectionSelectors.forEach(function (selector) {
+        const section = document.querySelector(selector);
+        if (!section) return;
+        const carousel = section.querySelector('.framer--carousel');
+        if (!carousel || carousel._bootsAutoRotateInit) return;
+        carousel._bootsAutoRotateInit = true;
+
+        let isHovered = false;
+        let isTouching = false;
+        let isDragging = false;
+        let touchResumeTimer = null;
+
+        function getOneCardStep() {
+          const children = carousel.children;
+          if (children && children.length >= 2) {
+            const diff = children[1].offsetLeft - children[0].offsetLeft;
+            if (diff > 40) return diff;
+          }
+          if (children && children.length >= 1) {
+            const w = children[0].getBoundingClientRect().width;
+            if (w > 40) return w + 15;
+          }
+          return 300;
+        }
+
+        function isPaused() {
+          if (document.hidden || isHovered || isTouching || isDragging) return true;
+          const leLightbox = document.getElementById('boots-le-lightbox');
+          if (leLightbox && leLightbox.classList.contains('is-open')) return true;
+          const prodModal = document.getElementById('boots-prod-modal');
+          if (prodModal && prodModal.classList.contains('is-open')) return true;
+          return false;
+        }
+
+        carousel.addEventListener('mouseenter', function () { isHovered = true; });
+        carousel.addEventListener('mouseleave', function () { isHovered = false; });
+
+        carousel.addEventListener('touchstart', function () {
+          isTouching = true;
+          if (touchResumeTimer) {
+            clearTimeout(touchResumeTimer);
+            touchResumeTimer = null;
+          }
+        }, { passive: true });
+
+        function handleTouchEnd() {
+          if (touchResumeTimer) clearTimeout(touchResumeTimer);
+          touchResumeTimer = setTimeout(function () {
+            isTouching = false;
+            touchResumeTimer = null;
+          }, 1500);
+        }
+
+        carousel.addEventListener('touchend', handleTouchEnd, { passive: true });
+        carousel.addEventListener('touchcancel', handleTouchEnd, { passive: true });
+
+        carousel.addEventListener('mousedown', function () { isDragging = true; });
+        window.addEventListener('mouseup', function () { isDragging = false; });
+
+        setInterval(function () {
+          if (isPaused()) return;
+          const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+          if (maxScroll <= 4) return;
+
+          if (carousel.scrollLeft >= maxScroll - 8) {
+            carousel.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            carousel.scrollBy({ left: getOneCardStep(), behavior: 'smooth' });
+          }
+
+          if (typeof carousel._bootsOnAutoAdvance === 'function') {
+            carousel._bootsOnAutoAdvance();
+          }
+        }, 3500);
+      });
+    }
+  });
+
+  // -------------------------------------------------------------
   // Infinite Tickers Component (Customers & Reviews)
   // -------------------------------------------------------------
   BootsTemplate.registerComponent('infiniteTickers', {
@@ -699,6 +788,7 @@
         }
 
         if (carousel) {
+          carousel._bootsOnAutoAdvance = schedulePlayCenteredVideo;
           carousel.addEventListener('scroll', schedulePlayCenteredVideo, { passive: true });
           carousel.addEventListener('scrollend', function () {
             if (scrollSettleTimer) {
@@ -1140,7 +1230,7 @@
       const imgPath = '/assets/media/shared/instagram-order.svg';
       const existing = document.querySelector('.boots-floating-order-now a');
       if (existing) {
-        existing.outerHTML = `<a class="framer-wetnG framer-wa64e framer-ulqofz framer-v-jg8gsd framer-vxg36d boots-ig-order-btn boots-ig-mobile-btn" data-border="true" data-framer-name="IG Tablet - Mobile" href="https://wa.me/918826524723" target="_blank" style="--border-bottom-width:1px;--border-color:rgb(149, 124, 214);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:var(--token-2792bf1b-a665-46b2-aa9c-8a03d5378a5c, rgb(255, 255, 255));border-radius:30px"><div class="framer-184bgm4" data-framer-component-type="RichTextContainer" style="transform:none"><p class="framer-text framer-styles-preset-jm1fxj" data-styles-preset="jHZzQ3giB" dir="auto"><span data-text-fill="true" class="framer-text boots-ig-gradient-text">Order Now</span></p></div><div class="framer-1qwuz5l boots-ig-icon-mobile" data-framer-name="Image"><div style="position:absolute;border-radius:inherit;top:0;right:0;bottom:0;left:0" data-framer-background-image-wrapper="true"><img decoding="async" width="132" height="132" src="${imgPath}" alt="" style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:cover"></div></div></a>`;
+        existing.outerHTML = `<a class="framer-wetnG framer-wa64e framer-ulqofz framer-v-jg8gsd framer-vxg36d boots-ig-order-btn boots-ig-mobile-btn" data-border="true" data-framer-name="IG Tablet - Mobile" href="https://wa.me/918826524723" target="_blank" style="background:#0B0B0B;color:#ffffff;border:1px solid rgba(255,255,255,0.14);box-shadow:0 10px 28px rgba(0,0,0,0.28);border-radius:999px"><div class="framer-184bgm4" data-framer-component-type="RichTextContainer" style="transform:none"><p class="framer-text framer-styles-preset-jm1fxj" data-styles-preset="jHZzQ3giB" dir="auto"><span data-text-fill="true" class="framer-text boots-ig-gradient-text">Order Now</span></p></div><div class="framer-1qwuz5l boots-ig-icon-mobile" data-framer-name="Image"><div style="position:relative;width:100%;height:100%;border-radius:inherit" data-framer-background-image-wrapper="true"><img decoding="async" width="132" height="132" src="${imgPath}" alt="" style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:contain"></div></div></a>`;
         return;
       }
 
@@ -1149,13 +1239,13 @@
       floatBtn.className = 'ssr-variant hidden-gds7e7 boots-floating-order-now-wrapper';
       floatBtn.innerHTML = `
         <div class="framer-u6sc3y-container boots-floating-order-now hidden-gds7e7">
-          <a class="framer-wetnG framer-wa64e framer-ulqofz framer-v-jg8gsd framer-vxg36d boots-ig-order-btn boots-ig-mobile-btn" data-border="true" data-framer-name="IG Tablet - Mobile" href="https://wa.me/918826524723" target="_blank" style="--border-bottom-width:1px;--border-color:rgb(149, 124, 214);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:var(--token-2792bf1b-a665-46b2-aa9c-8a03d5378a5c, rgb(255, 255, 255));border-radius:30px">
+          <a class="framer-wetnG framer-wa64e framer-ulqofz framer-v-jg8gsd framer-vxg36d boots-ig-order-btn boots-ig-mobile-btn" data-border="true" data-framer-name="IG Tablet - Mobile" href="https://wa.me/918826524723" target="_blank" style="background:#0B0B0B;color:#ffffff;border:1px solid rgba(255,255,255,0.14);box-shadow:0 10px 28px rgba(0,0,0,0.28);border-radius:999px">
             <div class="framer-184bgm4" data-framer-component-type="RichTextContainer" style="transform:none">
               <p class="framer-text framer-styles-preset-jm1fxj" data-styles-preset="jHZzQ3giB" dir="auto"><span data-text-fill="true" class="framer-text boots-ig-gradient-text">Order Now</span></p>
             </div>
             <div class="framer-1qwuz5l boots-ig-icon-mobile" data-framer-name="Image">
-              <div style="position:absolute;border-radius:inherit;top:0;right:0;bottom:0;left:0" data-framer-background-image-wrapper="true">
-                <img decoding="async" width="132" height="132" src="${imgPath}" alt="" style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:cover">
+              <div style="position:relative;width:100%;height:100%;border-radius:inherit" data-framer-background-image-wrapper="true">
+                <img decoding="async" width="132" height="132" src="${imgPath}" alt="" style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:contain">
               </div>
             </div>
           </a>
@@ -1349,19 +1439,62 @@
   });
 
   // -------------------------------------------------------------
-  // Component 15: Surface Guide Toggle
+  // Component 15: Surface Card Flip (Know more / Back / Navigate)
   // -------------------------------------------------------------
-  BootsTemplate.registerComponent('surfaceGuideToggle', {
+  BootsTemplate.registerComponent('surfaceCardFlip', {
     init: function () {
-      const toggleBtn = document.getElementById('boots-surface-guide-toggle');
-      const grid = document.getElementById('boots-surface-guide-grid');
-      if (!toggleBtn || !grid || toggleBtn._bootsSurfaceGuideInit) return;
-      toggleBtn._bootsSurfaceGuideInit = true;
+      const cards = document.querySelectorAll('.boots-surface-card');
+      if (!cards || cards.length === 0) return;
 
-      toggleBtn.addEventListener('click', function () {
-        const isOpen = grid.classList.toggle('is-open');
-        toggleBtn.classList.toggle('is-open', isOpen);
-        toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      cards.forEach(function (card) {
+        if (card._bootsSurfaceFlipInit) return;
+        card._bootsSurfaceFlipInit = true;
+
+        const knowMoreBtn = card.querySelector('.boots-surface-know-more');
+        const backBtn = card.querySelector('.boots-surface-back-btn');
+        const frontFace = card.querySelector('.boots-surface-front');
+        const backFace = card.querySelector('.boots-surface-back');
+
+        function setFlipped(flipped) {
+          card.classList.toggle('is-flipped', flipped);
+          if (frontFace) frontFace.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+          if (backFace) backFace.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+        }
+
+        if (knowMoreBtn) {
+          knowMoreBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            setFlipped(true);
+          });
+        }
+
+        if (backBtn) {
+          backBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            setFlipped(false);
+          });
+        }
+
+        card.addEventListener('click', function (e) {
+          if (e.target && e.target.closest && e.target.closest('.boots-surface-know-more, .boots-surface-back-btn')) {
+            return;
+          }
+          if (card.classList.contains('is-flipped')) return;
+          const href = card.getAttribute('data-href') || card.getAttribute('href');
+          if (href) window.location.href = href;
+        });
+
+        card.addEventListener('keydown', function (e) {
+          if (e.target !== card) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (card.classList.contains('is-flipped')) return;
+            e.preventDefault();
+            const href = card.getAttribute('data-href') || card.getAttribute('href');
+            if (href) window.location.href = href;
+          }
+        });
       });
     }
   });
@@ -1490,6 +1623,12 @@
             '<div class="boots-prod-modal-title"></div>' +
             '<div class="boots-prod-modal-track"></div>' +
             '<div class="boots-prod-modal-thumbs"></div>' +
+            '<div class="boots-prod-modal-actions">' +
+              '<a class="boots-prod-modal-cta" href="https://ig.me/m/bootsempire10" target="_blank" rel="noopener noreferrer">' +
+                '<span>Order Now</span>' +
+                '<span class="boots-prod-modal-cta-icon"><img src="/assets/media/shared/instagram-order.svg" alt="" loading="lazy" decoding="async" /></span>' +
+              '</a>' +
+            '</div>' +
           '</div>';
         document.body.appendChild(modal);
       }
