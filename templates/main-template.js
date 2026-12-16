@@ -799,6 +799,8 @@
 
         const content1 = document.createElement('ul');
         content1.className = 'boots-card-ticker-content';
+        content1.style.setProperty('gap', '15px', 'important');
+        content1.style.setProperty('padding', '0 15px 0 0', 'important');
         while (originalUl.firstChild) {
           content1.appendChild(originalUl.firstChild);
         }
