@@ -5357,3 +5357,71 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   display: flex !important;
   transform: none !important;
 }
+
+/* Batch 9: Clean inset X button + zero-overflow compact Surface back card */
+.boots-surface-back {
+  padding: 14px !important;
+  overflow: hidden !important;
+  justify-content: space-between !important;
+}
+
+.boots-surface-back-top {
+  padding: 0 2px !important;
+  margin-bottom: 4px !important;
+}
+
+.boots-surface-back-btn {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+}
+
+@media (max-width: 809.98px) {
+  .boots-surface-back {
+    padding: 12px !important;
+    overflow: hidden !important;
+  }
+  .boots-surface-back .boots-guide-img-wrap {
+    height: 46px !important;
+    margin-bottom: 4px !important;
+  }
+  .boots-surface-back .boots-guide-img-wrap img {
+    max-height: 44px !important;
+    max-width: 80px !important;
+  }
+  .boots-surface-back .boots-guide-title {
+    font-size: 12.5px !important;
+    margin-bottom: 3px !important;
+  }
+  .boots-surface-back .boots-guide-desc {
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 6px !important;
+  }
+  .boots-surface-back .boots-guide-bullets {
+    gap: 4px !important;
+    margin-bottom: 6px !important;
+  }
+  .boots-surface-back .boots-guide-bullets li {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+  .boots-surface-back .boots-check-dot {
+    width: 13px !important;
+    height: 13px !important;
+    min-width: 13px !important;
+  }
+  .boots-surface-back .boots-check-dot svg {
+    width: 8px !important;
+    height: 8px !important;
+  }
+  .boots-surface-back .boots-guide-examples {
+    padding: 6px 8px !important;
+    margin-top: auto !important;
+  }
+  .boots-surface-back .boots-guide-examples-title,
+  .boots-surface-back .boots-guide-examples-text {
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+  }
+}
