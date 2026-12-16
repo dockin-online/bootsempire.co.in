@@ -5425,3 +5425,4 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
     line-height: 1.25 !important;
   }
 }
+.boots-surface-back-btn { position: static !important; top: auto !important; right: auto !important; margin: 0 !important; }
