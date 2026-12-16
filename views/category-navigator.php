@@ -1,13 +1,12 @@
 <?php
 /**
  * Layout Type 1: Category Navigator (Upper Categories)
- * Expects $route with keys: title, parent, children, surface
+ * Expects $route with keys: title, parent, children
  */
 $parentTitle = $route['parent']['title'] ?? 'Home';
 $parentUrl   = $route['parent']['url'] ?? '/';
 $title       = $route['title'] ?? '';
 $children    = $route['children'] ?? [];
-$surface     = $route['surface'] ?? null;
 ?>
 <!-- Layout Type 1: Category Navigator (Upper Categories) -->
 <div class="framer-Mm79v framer-7xnR9 framer-z8Coy framer-wa64e framer-QLzGZ framer-XR1SL framer-13os1hj"
@@ -34,7 +33,7 @@ $surface     = $route['surface'] ?? null;
         <div class="framer-11r2uo2" data-framer-name="Container"
           style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
           <?php foreach ($children as $child):
-            $childUrl = boots_category_shop_url((string) ($child['fullPath'] ?? ''), $surface);
+            $childUrl = boots_category_shop_url((string) ($child['fullPath'] ?? ''));
           ?>
           <a href="<?= boots_h($childUrl) ?>" class="boots-category-pill"
             style="text-decoration:none; color:inherit; display:inline-flex;">

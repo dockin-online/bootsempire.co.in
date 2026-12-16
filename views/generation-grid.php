@@ -1,7 +1,7 @@
 <?php
 /**
  * Layout Type 2: Generation Leaf Grid (Direct Parent of Products)
- * Expects $route with keys: title, parent, category, products, surface
+ * Expects $route with keys: title, parent, category, products
  * Limits initial render to 25 products with a "Load More" button for the rest.
  */
 $parentTitle = $route['parent']['title'] ?? 'Home';
@@ -9,8 +9,7 @@ $parentUrl   = $route['parent']['url'] ?? '/';
 $title       = $route['title'] ?? '';
 $category    = $route['category'] ?? [];
 $products    = $route['products'] ?? [];
-$surface     = $route['surface'] ?? null;
-$catShopBase = boots_category_shop_url((string) ($category['fullPath'] ?? ''), $surface);
+$catShopBase = boots_category_shop_url((string) ($category['fullPath'] ?? ''));
 
 $initialLimit = 25;
 $initialProducts = array_slice($products, 0, $initialLimit);
@@ -55,6 +54,11 @@ foreach ($remainingProducts as $prod) {
       </div>
 
       <!-- Dynamic Product Grid -->
+      <?php if (count($initialProducts) === 0): ?>
+      <div class="boots-empty-state">
+        <p>Products for this collection are coming soon.</p>
+      </div>
+      <?php else: ?>
       <div class="framer-1t60wnz" id="boots-product-grid">
         <?php foreach ($initialProducts as $idx => $prod):
           $prodSlug = (string) ($prod['slug'] ?? $prod['id'] ?? '');
@@ -85,6 +89,7 @@ foreach ($remainingProducts as $prod) {
         </div>
         <?php endforeach; ?>
       </div>
+      <?php endif; ?>
 
       <?php if (count($remainingPayload) > 0): ?>
       <div class="boots-load-more-wrap">
@@ -97,6 +102,25 @@ foreach ($remainingProducts as $prod) {
   </div>
 </div>
 <style>
+.boots-empty-state {
+  width: 100%;
+  max-width: 560px;
+  margin: 24px auto 48px;
+  padding: 36px 24px;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  background: #fafafa;
+  text-align: center;
+  box-sizing: border-box;
+}
+.boots-empty-state p {
+  margin: 0;
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #555555;
+}
 #boots-prod-modal {
   position: fixed;
   inset: 0;
