@@ -5330,3 +5330,30 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   font-size: 13px !important;
   color: rgba(255, 255, 255, 0.72) !important;
 }
+
+/* Batch 8: Black text on floating Order Now button + reliable Surface flip without 3D mirroring */
+.framer-iOpsu p.framer-text,
+.boots-floating-order-now .framer-iOpsu p,
+.boots-ig-mobile-btn p.framer-text,
+.boots-ig-mobile-btn .boots-ig-gradient-text,
+.boots-floating-order-now .boots-ig-order-btn p,
+.boots-floating-order-now .boots-ig-order-btn .boots-ig-gradient-text {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  --framer-text-color: #000000 !important;
+  background-image: none !important;
+}
+
+.boots-surface-card.is-flipped .boots-surface-card-inner {
+  transform: none !important;
+}
+.boots-surface-card:not(.is-flipped) .boots-surface-back {
+  display: none !important;
+}
+.boots-surface-card.is-flipped .boots-surface-front {
+  display: none !important;
+}
+.boots-surface-card.is-flipped .boots-surface-back {
+  display: flex !important;
+  transform: none !important;
+}
