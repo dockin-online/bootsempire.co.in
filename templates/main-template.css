@@ -2677,12 +2677,12 @@ th.framer-text {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
-  gap: 30px !important;
-  padding-right: 30px !important;
+  gap: 15px !important;
+  padding-right: 15px !important;
   flex-shrink: 0 !important;
   list-style: none !important;
   margin: 0 !important;
-  padding: 0 30px 0 0 !important;
+  padding: 0 15px 0 0 !important;
 }
 
 .boots-card-ticker-content>li {
