@@ -5426,3 +5426,5 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   }
 }
 .boots-surface-back-btn { position: static !important; top: auto !important; right: auto !important; margin: 0 !important; }
+.boots-surface-back { padding: 16px !important; }
+.boots-surface-back-btn { position: static !important; margin: 2px 2px 0 0 !important; }
