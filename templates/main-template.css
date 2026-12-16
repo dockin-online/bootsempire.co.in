@@ -3318,34 +3318,13 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
 .boots-ig-order-btn.boots-ig-mobile-btn,
 .boots-floating-order-now .boots-ig-order-btn {
   height: 50px !important;
-  padding: 8px 10px 8px 16px !important;
-  gap: 10px !important;
-  background: #0B0B0B !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-  border-radius: 999px !important;
-}
-
-.boots-ig-order-btn.boots-ig-mobile-btn .boots-ig-gradient-text,
-.boots-floating-order-now .boots-ig-order-btn .boots-ig-gradient-text {
-  background-image: none !important;
-  -webkit-background-clip: border-box !important;
-  background-clip: border-box !important;
-  -webkit-text-fill-color: #ffffff !important;
-  color: #ffffff !important;
-}
-
-.boots-ig-order-btn.boots-ig-mobile-btn p,
-.boots-floating-order-now .boots-ig-order-btn p {
-  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
-  font-weight: 600 !important;
-  color: #ffffff !important;
+  padding: 15px 15px 15px 16px !important;
+  gap: 8px !important;
 }
 
 .boots-ig-order-btn .framer-184bgm4 p,
 .boots-ig-order-btn p.framer-styles-preset-jm1fxj {
-  font-family: "Dela Gothic One", "Dela Gothic One Placeholder", sans-serif !important;
+  font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
   font-size: 18px !important;
   font-weight: 400 !important;
   line-height: 21.6px !important;
@@ -5159,4 +5138,195 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
 .boots-ig-mobile-btn p.framer-text {
   font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
   font-weight: 400 !important;
+}
+
+/* Batch 7: 15px uniform card/ticker gaps, Surface flip mobile overflow/close fix, Video ticker modal, original Order Now + Zing font */
+.boots-card-ticker-content {
+  gap: 15px !important;
+  padding: 0 15px 0 0 !important;
+}
+
+.framer-gs3171 {
+  gap: 15px !important;
+}
+
+.boots-surface-grid {
+  gap: 15px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 809.98px) {
+  .boots-surface-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 15px !important;
+  }
+  .boots-surface-grid > .boots-surface-card {
+    width: calc(50% - 7.5px) !important;
+    max-width: calc(50% - 7.5px) !important;
+    min-width: 0 !important;
+    flex: 0 0 calc(50% - 7.5px) !important;
+    height: 335px !important;
+    min-height: 335px !important;
+    box-sizing: border-box !important;
+  }
+  .boots-surface-card-inner,
+  .boots-surface-face {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .boots-surface-front {
+    padding: 14px 10px 14px !important;
+  }
+  .boots-surface-front-actions {
+    gap: 6px !important;
+    margin-top: 8px !important;
+    flex-wrap: nowrap !important;
+    max-width: 100% !important;
+  }
+  .boots-surface-know-more {
+    font-size: 11px !important;
+    padding: 5px 8px !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+  }
+  .boots-surface-arrow {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    margin-top: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  .boots-surface-arrow svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  .boots-surface-back {
+    padding: 12px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+}
+
+.boots-surface-back-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin-bottom: 6px !important;
+  box-sizing: border-box !important;
+}
+
+.boots-surface-back-btn {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid #d4d4d4 !important;
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+}
+
+/* Hide video pause icon overlay on ticker cards */
+[data-framer-name="Boots Production Section"] .framer-wnqzae {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Enlarged Video Lightbox Modal */
+.boots-video-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  background: rgba(0, 0, 0, 0.78) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  display: none;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+.boots-video-modal:not(.is-open) {
+  display: none !important;
+}
+
+.boots-video-modal.is-open {
+  display: flex !important;
+}
+
+.boots-video-modal-dialog {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 420px !important;
+  background: #111111 !important;
+  border-radius: 20px !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+}
+
+.boots-video-modal-close {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  z-index: 3 !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  background: rgba(0, 0, 0, 0.65) !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+}
+
+.boots-video-modal-player {
+  width: 100% !important;
+  max-height: 74vh !important;
+  border-radius: 14px !important;
+  background: #000000 !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+.boots-video-modal-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding: 0 4px !important;
+}
+
+.boots-video-modal-title {
+  font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
+  font-size: 22px !important;
+  color: #ffffff !important;
+  text-transform: uppercase !important;
+  line-height: 1.1 !important;
+}
+
+.boots-video-modal-sub {
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 13px !important;
+  color: rgba(255, 255, 255, 0.72) !important;
 }
