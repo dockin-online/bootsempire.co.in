@@ -116,6 +116,90 @@
   });
 
   // -------------------------------------------------------------
+  // -------------------------------------------------------------
+  // Shared Wishlist Store (localStorage: boots_wishlist_v1)
+  // -------------------------------------------------------------
+  const BOOTS_WISHLIST_KEY = 'boots_wishlist_v1';
+  const HEART_OUTLINE_SVG = '<svg class="boots-wish-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+
+  function toAbsMediaUrl(src) {
+    if (!src) return '';
+    if (/^https?:\/\//i.test(src)) return src;
+    try {
+      return new URL(src, window.location.origin).href;
+    } catch (err) {
+      return src;
+    }
+  }
+
+  const BootsWishlist = {
+    getAll: function () {
+      try {
+        const raw = localStorage.getItem(BOOTS_WISHLIST_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    },
+    saveAll: function (items) {
+      try {
+        localStorage.setItem(BOOTS_WISHLIST_KEY, JSON.stringify(items));
+      } catch (err) {}
+      this.syncBadges();
+      try {
+        document.dispatchEvent(new CustomEvent('boots:wishlist-change', { detail: { items: items } }));
+      } catch (err) {}
+    },
+    has: function (key) {
+      if (!key) return false;
+      return this.getAll().some(function (it) { return it && it.key === key; });
+    },
+    toggle: function (item) {
+      if (!item || !item.key) return false;
+      const items = this.getAll();
+      const idx = items.findIndex(function (it) { return it && it.key === item.key; });
+      let saved = false;
+      if (idx >= 0) {
+        items.splice(idx, 1);
+        saved = false;
+      } else {
+        items.unshift(item);
+        saved = true;
+      }
+      this.saveAll(items);
+      return saved;
+    },
+    remove: function (key) {
+      const items = this.getAll().filter(function (it) { return it && it.key !== key; });
+      this.saveAll(items);
+    },
+    count: function () {
+      return this.getAll().length;
+    },
+    syncBadges: function () {
+      const n = this.count();
+      document.querySelectorAll('.boots-wishlist-badge').forEach(function (badge) {
+        badge.textContent = n > 99 ? '99+' : String(n);
+        if (n > 0) {
+          badge.hidden = false;
+        } else {
+          badge.hidden = true;
+        }
+      });
+    }
+  };
+  window.BootsWishlist = BootsWishlist;
+  window.addEventListener('storage', function (e) {
+    if (e.key === BOOTS_WISHLIST_KEY) {
+      BootsWishlist.syncBadges();
+      try {
+        document.dispatchEvent(new CustomEvent('boots:wishlist-change', { detail: { items: BootsWishlist.getAll() } }));
+      } catch (err) {}
+    }
+  });
+
+  // -------------------------------------------------------------
   // Component 2: Navbar Component
   // -------------------------------------------------------------
   BootsTemplate.registerComponent('navbar', {
@@ -183,6 +267,39 @@
         temp.innerHTML = mobileNavHtml;
         navContainer.appendChild(temp.firstElementChild);
       }
+
+      // Inject Wishlist Icon + Count Badge on Tablet/Mobile & Desktop Navbars
+      const mobileBtns = navContainer.querySelector('[data-framer-name="Tablet - Phone"] .framer-1mmcnu2');
+      if (mobileBtns && !mobileBtns.querySelector('.boots-nav-wishlist-mobile')) {
+        const wishMobile = document.createElement('a');
+        wishMobile.href = '/wishlist';
+        wishMobile.className = 'boots-nav-wishlist-btn boots-nav-wishlist-mobile';
+        wishMobile.setAttribute('aria-label', 'Wishlist');
+        wishMobile.innerHTML = HEART_OUTLINE_SVG + '<span class="boots-wishlist-badge" hidden>0</span>';
+        const hamBtn = mobileBtns.querySelector('.framer-74rar9');
+        if (hamBtn) {
+          mobileBtns.insertBefore(wishMobile, hamBtn);
+        } else {
+          mobileBtns.appendChild(wishMobile);
+        }
+      }
+
+      const desktopMain = navContainer.querySelector('[data-framer-name="Desktop"] .framer-ykws7b');
+      const desktopOrder = desktopMain ? desktopMain.querySelector('.framer-1pwjjn1-container') : null;
+      if (desktopMain && desktopOrder && !desktopMain.querySelector('.boots-nav-wishlist-desktop')) {
+        const actionsWrap = document.createElement('div');
+        actionsWrap.className = 'boots-nav-desk-actions';
+        const wishDesk = document.createElement('a');
+        wishDesk.href = '/wishlist';
+        wishDesk.className = 'boots-nav-wishlist-btn boots-nav-wishlist-desktop';
+        wishDesk.setAttribute('aria-label', 'Wishlist');
+        wishDesk.innerHTML = HEART_OUTLINE_SVG + '<span class="boots-wishlist-badge" hidden>0</span>';
+        desktopMain.insertBefore(actionsWrap, desktopOrder);
+        actionsWrap.appendChild(wishDesk);
+        actionsWrap.appendChild(desktopOrder);
+      }
+
+      BootsWishlist.syncBadges();
     }
   });
 
@@ -1639,6 +1756,7 @@
                 '<span>Order Now</span>' +
                 '<span class="boots-prod-modal-cta-icon"><img src="/assets/media/shared/instagram-order.svg" alt="" loading="lazy" decoding="async" /></span>' +
               '</a>' +
+              '<button type="button" class="boots-prod-modal-wish" aria-label="Save to wishlist" aria-pressed="false">' + HEART_OUTLINE_SVG + '</button>' +
             '</div>' +
           '</div>';
         document.body.appendChild(modal);
@@ -1680,6 +1798,18 @@
           titleEl.style.display = title ? '' : 'none';
         }
 
+        const firstAbs = toAbsMediaUrl(images[0]);
+        const cardHref = card.getAttribute('href') || window.location.pathname;
+        currentItem = {
+          key: card.getAttribute('data-wish-key') || (cardHref !== '#' ? cardHref : firstAbs),
+          title: title,
+          url: cardHref,
+          images: images
+        };
+        syncModalWish();
+        if (ctaEl) {
+          ctaEl.href = 'https://ig.me/m/bootsempire10';
+        }
         trackEl.innerHTML = images.map(function (src, i) {
           return '<div class="boots-prod-modal-slide">' +
             '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(title || ('Product image ' + (i + 1))) + '" draggable="false" />' +
@@ -1715,7 +1845,7 @@
       }
 
       document.addEventListener('click', function (e) {
-        const card = e.target && e.target.closest ? e.target.closest('#boots-product-grid a.framer-1re04rx') : null;
+        const card = e.target && e.target.closest ? e.target.closest('#boots-product-grid a.framer-1re04rx, #boots-wishlist-grid a.boots-wish-card') : null;
         if (!card) return;
         e.preventDefault();
         openModal(card);
@@ -1748,6 +1878,13 @@
       if (closeBtn) {
         closeBtn.addEventListener('click', closeModal);
       }
+      if (wishBtnEl) {
+        wishBtnEl.addEventListener('click', function () {
+          if (!currentItem) return;
+          BootsWishlist.toggle(currentItem);
+          syncModalWish();
+        });
+      }
 
       modal.addEventListener('click', function (e) {
         if (e.target === modal) {
@@ -1773,4 +1910,64 @@
   }
 
   window.BootsTemplate = BootsTemplate;
+
+  // -------------------------------------------------------------
+  // Component 18: Wishlist Page (/wishlist)
+  // -------------------------------------------------------------
+  BootsTemplate.registerComponent('wishlistPage', {
+    init: function () {
+      const page = document.getElementById('boots-wishlist-page');
+      if (!page) return;
+      const grid = document.getElementById('boots-wishlist-grid');
+      const emptyEl = document.getElementById('boots-wishlist-empty');
+      const countEl = document.getElementById('boots-wishlist-heading-count');
+      if (!grid) return;
+
+      function render() {
+        const items = BootsWishlist.getAll();
+        if (countEl) {
+          countEl.textContent = items.length > 0 ? '(' + items.length + ')' : '';
+        }
+        if (!items.length) {
+          grid.innerHTML = '';
+          grid.hidden = true;
+          if (emptyEl) emptyEl.hidden = false;
+          return;
+        }
+        grid.hidden = false;
+        if (emptyEl) emptyEl.hidden = true;
+        grid.innerHTML = items.map(function (it) {
+          const imgs = Array.isArray(it.images) && it.images.length ? it.images : (it.image ? [it.image] : []);
+          const firstImg = imgs[0] || '/assets/media/shared/social%20preview.jpg';
+          const title = String(it.title || '');
+          const href = String(it.url || '#');
+          const key = String(it.key || firstImg);
+          const dataImages = escapeHtml(JSON.stringify(imgs));
+          return (
+            '<div class="boots-wish-card-wrap">' +
+              '<a class="framer-1re04rx framer-zsqnn5 boots-wish-card" href="' + escapeHtml(href) + '" data-title="' + escapeHtml(title) + '" data-images="' + dataImages + '" data-wish-key="' + escapeHtml(key) + '">' +
+                '<img src="' + escapeHtml(firstImg) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async" />' +
+              '</a>' +
+              '<button type="button" class="boots-wish-remove-btn" data-remove-key="' + escapeHtml(key) + '" aria-label="Remove from wishlist">' +
+                '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+              '</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      grid.addEventListener('click', function (e) {
+        const rm = e.target && e.target.closest ? e.target.closest('.boots-wish-remove-btn') : null;
+        if (!rm) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const key = rm.getAttribute('data-remove-key');
+        if (key) BootsWishlist.remove(key);
+      });
+
+      document.addEventListener('boots:wishlist-change', render);
+      render();
+    }
+  });
+
 })();

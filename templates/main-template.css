@@ -5437,3 +5437,328 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   --framer-font-size: 24px !important;
   line-height: 1.15 !important;
 }
+
+/* =============================================================
+ * Batch 10: Premium Brand Logos, Navbar Wishlist + Badge,
+ * Modal Wishlist Button, /wishlist Page (1rx2c Mobile Grid)
+ * ============================================================= */
+
+/* Premium Choose a Brand Cards with Uniformly Scaled SVG Logos */
+.framer-gs3171 > a.boots-brand-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F5F6 100%) !important;
+  border: 1px solid rgba(0, 0, 0, 0.09) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 16px 12px !important;
+  min-height: 98px !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.framer-gs3171 > a.boots-brand-card:hover {
+  border-color: rgba(0, 0, 0, 0.24) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07) !important;
+  transform: translateY(-2px);
+}
+
+.boots-brand-logo-wrap {
+  width: 68px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.boots-brand-logo {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  opacity: 0.86 !important;
+  transition: opacity 0.18s ease, transform 0.18s ease !important;
+}
+
+.framer-gs3171 > a.boots-brand-card:hover .boots-brand-logo {
+  opacity: 1 !important;
+  transform: scale(1.04);
+}
+
+.boots-brand-name {
+  font-size: 18px !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.02em !important;
+  color: #111111 !important;
+}
+
+@media (max-width: 809.98px) {
+  .framer-gs3171 > a.boots-brand-card {
+    min-height: 82px !important;
+    padding: 12px 8px !important;
+    gap: 6px !important;
+    border-radius: 14px !important;
+  }
+  .boots-brand-logo-wrap {
+    width: 50px !important;
+    height: 22px !important;
+  }
+  .boots-brand-name {
+    font-size: 13px !important;
+    line-height: 1.12 !important;
+  }
+}
+
+/* Navbar Wishlist Button & Count Badge (All Breakpoints) */
+.framer-1mmcnu2 {
+  width: auto !important;
+  min-width: 80px !important;
+  gap: 10px !important;
+  column-gap: 10px !important;
+}
+
+.boots-nav-desk-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+
+.boots-nav-wishlist-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  color: #111111 !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.boots-nav-wishlist-mobile {
+  width: 35px !important;
+  height: 35px !important;
+  min-width: 35px !important;
+  min-height: 35px !important;
+  padding: 5px !important;
+  border: 1px dashed #000000 !important;
+  background: #ffffff !important;
+}
+
+.boots-nav-wishlist-mobile .boots-wish-svg {
+  width: 21px !important;
+  height: 21px !important;
+  display: block !important;
+}
+
+.boots-nav-wishlist-desktop {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  border: 1px solid #d4d4d4 !important;
+  background: #ffffff !important;
+}
+
+.boots-nav-wishlist-desktop:hover {
+  border-color: #111111 !important;
+  background: #f5f5f5 !important;
+}
+
+.boots-nav-wishlist-desktop .boots-wish-svg {
+  width: 21px !important;
+  height: 21px !important;
+  display: block !important;
+}
+
+.boots-wishlist-badge {
+  position: absolute !important;
+  top: -6px !important;
+  right: -6px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 5px !important;
+  border-radius: 999px !important;
+  background-color: #3AA63A !important;
+  color: #ffffff !important;
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 18px !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+}
+
+.boots-wishlist-badge[hidden] {
+  display: none !important;
+}
+
+/* Product Modal Wishlist Toggle Button beside Order Now */
+.boots-prod-modal-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.boots-prod-modal-cta {
+  flex: 1 1 auto !important;
+}
+
+.boots-prod-modal-wish {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  border-radius: 999px !important;
+  border: 1px solid #d4d4d4 !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.12s ease !important;
+}
+
+.boots-prod-modal-wish .boots-wish-svg {
+  width: 21px !important;
+  height: 21px !important;
+  display: block !important;
+}
+
+.boots-prod-modal-wish:active {
+  transform: scale(0.94);
+}
+
+.boots-prod-modal-wish.is-saved {
+  border-color: #3AA63A !important;
+  background: #3AA63A !important;
+  color: #ffffff !important;
+}
+
+.boots-prod-modal-wish.is-saved .boots-wish-svg {
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Wishlist Page (/wishlist) — Clean, 1rx2c on Mobile */
+.boots-wishlist-heading-count {
+  color: #777777 !important;
+  font-size: 0.7em !important;
+}
+
+.boots-wishlist-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 15px !important;
+  width: 100% !important;
+  margin-top: 10px !important;
+}
+
+.boots-wishlist-grid[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 1199.98px) {
+  .boots-wishlist-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .boots-wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+
+.boots-wish-card-wrap {
+  position: relative !important;
+  width: 100% !important;
+}
+
+.boots-wish-card {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 3 / 2 !important;
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+
+.boots-wish-card img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+.boots-wish-remove-btn {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  z-index: 3 !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #111111 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+}
+
+.boots-wishlist-empty {
+  width: 100% !important;
+  padding: 56px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
+  text-align: center !important;
+}
+
+.boots-wishlist-empty[hidden] {
+  display: none !important;
+}
+
+.boots-wishlist-empty-text {
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 16px !important;
+  color: #555555 !important;
+  margin: 0 !important;
+}
+
+.boots-wishlist-browse-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 12px 24px !important;
+  border-radius: 999px !important;
+  background: #111111 !important;
+  color: #ffffff !important;
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}

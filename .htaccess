@@ -60,6 +60,7 @@ ErrorDocument 404 /pages/404.html
     # 5. Friendly short URLs for static pages & legacy redirects
     RewriteRule ^about(/index\.html)?$ pages/about/index.html [L]
     RewriteRule ^contact(/index\.html)?$ pages/contact/index.html [L]
+    RewriteRule ^wishlist/?$ wishlist.php [L]
     RewriteRule ^pages/about(/index\.html)?$ /about [R=301,L]
     RewriteRule ^pages/contact(/index\.html)?$ /contact [R=301,L]
 
