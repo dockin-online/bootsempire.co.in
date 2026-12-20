@@ -15,14 +15,41 @@
   <link rel="apple-touch-icon" href="/assets/media/shared/bootsempire%20apple%20touch.png">
 
   <!-- Open Graph / Social -->
+  <?php
+  $ogScheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') ? 'https' : 'http';
+  $ogHost   = (string) ($_SERVER['HTTP_HOST'] ?? 'stage.bootsempire.in');
+  $ogOrigin = $ogScheme . '://' . $ogHost;
+  $ogTitle  = $pageTitle . ' | ' . BOOTS_SITE_NAME;
+  $ogDesc   = 'Boots Empire - Elite Football Boots worldwide shipping.';
+  $ogImgUrl = $ogOrigin . '/assets/media/shared/social%20preview.jpg';
+  $ogImgType = 'image/jpeg';
+  $ogIsProduct = (isset($route['view']) && $route['view'] === 'product' && !empty($route['product']['images'][0]));
+  if ($ogIsProduct) {
+      $firstMedia = $route['product']['images'][0];
+      $firstMediaUrl = boots_media_url($firstMedia);
+      $firstMediaFile = basename((string) parse_url($firstMediaUrl, PHP_URL_PATH));
+      if ($firstMediaFile !== '') {
+          $ogImgUrl = $ogOrigin . '/og/' . rawurlencode($firstMediaFile) . '.jpg';
+      }
+      $ogTitle = (string) ($route['product']['title'] ?? $pageTitle) . ' | ' . BOOTS_SITE_NAME;
+      $ogDesc  = 'Boots Empire';
+  }
+  ?>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="<?= boots_h($pageTitle) ?> | <?= boots_h(BOOTS_SITE_NAME) ?>">
-  <meta property="og:description" content="Boots Empire - Elite Football Boots worldwide shipping.">
-  <meta property="og:image" content="/assets/media/shared/social%20preview.jpg">
+  <meta property="og:title" content="<?= boots_h($ogTitle) ?>">
+  <meta property="og:description" content="<?= boots_h($ogDesc) ?>">
+  <meta property="og:image" content="<?= boots_h($ogImgUrl) ?>">
+  <meta property="og:image:type" content="<?= boots_h($ogImgType) ?>">
+  <?php if ($ogIsProduct): ?>
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="533">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="<?= boots_h($ogImgUrl) ?>">
+  <?php endif; ?>
 
   <!-- Boots Empire Design System & Catalog Styles -->
   <link rel="stylesheet" href="/templates/framer-catalog-bundle.css?v=21">
-  <link rel="stylesheet" href="/templates/main-template.css?v=49">
+  <link rel="stylesheet" href="/templates/main-template.css?v=50">
 
   <style>
     /* Force white background */
@@ -86,7 +113,7 @@
   <?php require __DIR__ . '/partials/footer.php'; ?>
 
   <!-- Boots Empire Core Template Script -->
-  <script src="/templates/main-template.js?v=42" defer></script>
+  <script src="/templates/main-template.js?v=43" defer></script>
 </body>
 
 </html>

@@ -5762,3 +5762,186 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   font-weight: 500 !important;
   text-decoration: none !important;
 }
+
+/* Batch 11: Global #boots-prod-modal styles (works on /wishlist and all pages) */
+#boots-prod-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+#boots-prod-modal.is-open {
+  display: flex;
+}
+#boots-prod-modal .boots-prod-modal-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+#boots-prod-modal .boots-prod-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #e5e5e5;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111111;
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+#boots-prod-modal .boots-prod-modal-close:hover {
+  background: #f3f3f3;
+}
+#boots-prod-modal .boots-prod-modal-title {
+  margin: 0 36px 12px 0;
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #111111;
+  line-height: 1.3;
+}
+#boots-prod-modal .boots-prod-modal-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-radius: 12px;
+  background: #f8f8f8;
+}
+#boots-prod-modal .boots-prod-modal-track::-webkit-scrollbar {
+  display: none;
+}
+#boots-prod-modal .boots-prod-modal-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#boots-prod-modal .boots-prod-modal-slide img {
+  display: block;
+  width: 100%;
+  max-height: 54vh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+#boots-prod-modal .boots-prod-modal-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-top: 12px;
+  scrollbar-width: none;
+}
+#boots-prod-modal .boots-prod-modal-thumbs::-webkit-scrollbar {
+  display: none;
+}
+#boots-prod-modal .boots-prod-modal-thumb {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  overflow: hidden;
+  cursor: pointer;
+  background: #f5f5f5;
+  opacity: 0.65;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+#boots-prod-modal .boots-prod-modal-thumb.is-active {
+  border: 2px solid #3AA63A;
+  opacity: 1;
+}
+#boots-prod-modal .boots-prod-modal-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#boots-prod-modal .boots-prod-modal-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 14px;
+}
+#boots-prod-modal .boots-prod-modal-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #0B0B0B;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+#boots-prod-modal .boots-prod-modal-cta:hover {
+  background: #1a1a1a;
+  transform: translateY(-1px);
+}
+#boots-prod-modal .boots-prod-modal-cta-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #3AA63A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+#boots-prod-modal .boots-prod-modal-cta-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#boots-prod-modal .boots-prod-modal-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+#boots-prod-modal .boots-prod-modal-cta {
+  flex: 1 1 auto !important;
+  width: auto !important;
+}

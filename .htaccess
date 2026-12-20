@@ -48,6 +48,7 @@ ErrorDocument 404 /pages/404.html
     RewriteRule ^ /legal/terms-conditions [R=301,L]
 
     # 3. Proxy Payload CMS media files, category search API & cache revalidation
+    RewriteRule ^og/(.+)\.jpg$ og-image.php?file=$1 [QSA,L]
     RewriteRule ^api/media/file/(.*)$ media.php?path=$1 [QSA,L]
     RewriteRule ^api/categories-search/?$ api/categories.php [QSA,L]
     RewriteRule ^api/revalidate/?$ api/revalidate.php [QSA,L]
