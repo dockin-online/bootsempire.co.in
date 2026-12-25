@@ -1648,10 +1648,10 @@
         overlay.innerHTML =
           '<div class="boots-le-lightbox-dialog">' +
             '<button type="button" class="boots-le-lightbox-close" aria-label="Close">&times;</button>' +
-            '<img class="boots-le-lightbox-img" src="" alt="" />' +
+            '<div class="boots-le-lightbox-img-wrap"><img class="boots-le-lightbox-img" src="" alt="" draggable="false" /></div>' +
             '<div class="boots-le-lightbox-brand"></div>' +
             '<div id="boots-le-lightbox-model" class="boots-le-lightbox-model"></div>' +
-            '<a class="boots-le-lightbox-cta" href="/shop/football-boots">Shop Collection</a>' +
+            '<a class="boots-le-lightbox-cta" href="https://ig.me/m/bootsempire10" target="_blank" rel="noopener noreferrer"><span>Order Now</span><span class="boots-prod-modal-cta-icon"><img src="/assets/media/shared/instagram-order.svg" alt="" loading="lazy" decoding="async" /></span></a>' +
           '</div>';
         document.body.appendChild(overlay);
       }
@@ -1682,7 +1682,9 @@
         }
         if (brandEl) brandEl.textContent = brand;
         if (modelEl) modelEl.textContent = model;
-        if (ctaEl) ctaEl.setAttribute('href', href);
+        if (ctaEl) {
+          ctaEl.setAttribute('href', 'https://ig.me/m/bootsempire10');
+        }
 
         lastTrigger = card;
         prevOverflow = document.body.style.overflow;
@@ -1967,6 +1969,28 @@
 
       document.addEventListener('boots:wishlist-change', render);
       render();
+    }
+  });
+
+
+  // -------------------------------------------------------------
+  // Component 19: Lightweight Boot Image Protection (Anti-Download Deterrent)
+  // -------------------------------------------------------------
+  BootsTemplate.registerComponent('bootsBootImageGuard', {
+    init: function () {
+      if (document._bootsImgGuardInit) return;
+      document._bootsImgGuardInit = true;
+      const BOOT_SEL = '#boots-product-grid a.framer-1re04rx, .framer-qwvwtj, .boots-product-thumb, .boots-prod-modal-slide, .boots-prod-modal-thumb, .boots-wish-card, .boots-le-img, .boots-le-lightbox-img-wrap';
+      document.addEventListener('contextmenu', function (e) {
+        if (e.target && e.target.closest && e.target.closest(BOOT_SEL)) {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener('dragstart', function (e) {
+        if (e.target && e.target.closest && e.target.closest(BOOT_SEL)) {
+          e.preventDefault();
+        }
+      });
     }
   });
 

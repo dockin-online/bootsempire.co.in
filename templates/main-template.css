@@ -5945,3 +5945,112 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   flex: 1 1 auto !important;
   width: auto !important;
 }
+
+/* =============================================================
+ * Batch 12: Non-destructive BOOTSEMPIRE Watermark (boot images only),
+ * Anti-Download Deterrents, LE Order Now button, Kwame blank state,
+ * Speed Optimization (content-visibility)
+ * ============================================================= */
+
+/* Kwame Peprah non-linked card */
+.boots-player-nolink {
+  cursor: default !important;
+  pointer-events: none !important;
+}
+
+/* Limited Edition Lightbox Image Wrapper & Order Now button */
+.boots-le-lightbox-img-wrap {
+  position: relative !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  margin: 10px 0 16px !important;
+}
+
+.boots-le-lightbox-img-wrap .boots-le-lightbox-img {
+  margin: 0 !important;
+}
+
+.boots-le-lightbox-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  padding: 12px 20px !important;
+  border-radius: 999px !important;
+  background: #0B0B0B !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2) !important;
+  font-family: "Google Sans", "Google Sans Placeholder", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Diagonal Repeating BOOTSEMPIRE Watermark Overlay (Boot Images ONLY) */
+#boots-product-grid a.framer-1re04rx,
+.framer-qwvwtj,
+.boots-product-thumb,
+.boots-prod-modal-slide,
+.boots-prod-modal-thumb,
+.boots-wish-card,
+.boots-le-lightbox-img-wrap {
+  position: relative !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+#boots-product-grid a.framer-1re04rx::after,
+.framer-qwvwtj::after,
+.boots-product-thumb::after,
+.boots-prod-modal-slide::after,
+.boots-prod-modal-thumb::after,
+.boots-wish-card::after,
+.boots-le-img::after,
+.boots-le-lightbox-img-wrap::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22210%22%20height%3D%22120%22%20viewBox%3D%220%200%20210%20120%22%3E%3Cg%20transform%3D%22rotate%28-24%20105%2060%29%22%20fill%3D%22rgba%280%2C0%2C0%2C0.13%29%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.5%22%3E%3Ctext%20x%3D%2212%22%20y%3D%2234%22%3EBOOTSEMPIRE%3C%2Ftext%3E%3Ctext%20x%3D%2286%22%20y%3D%2284%22%3EBOOTSEMPIRE%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-repeat: repeat !important;
+  background-size: 180px 102px !important;
+  background-position: center !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+/* Anti-download deterrents on boot <img> tags (clicks pass through to parent) */
+#boots-product-grid a.framer-1re04rx img,
+.framer-qwvwtj img,
+.boots-product-thumb img,
+.boots-prod-modal-slide img,
+.boots-prod-modal-thumb img,
+.boots-wish-card img,
+.boots-le-img img,
+.boots-le-lightbox-img-wrap img {
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-user-drag: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+/* Below-the-fold rendering speed optimization */
+[data-framer-name="Players Section"],
+[data-framer-name="Limited Edition Section"],
+[data-framer-name="Customer Section"],
+[data-framer-name="Boots Production Section"],
+[data-framer-name="Reviews Section"],
+[data-framer-name="FAQ Section"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
