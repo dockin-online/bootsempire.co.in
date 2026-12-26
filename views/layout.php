@@ -49,7 +49,7 @@
 
   <!-- Boots Empire Design System & Catalog Styles -->
   <link rel="stylesheet" href="/templates/framer-catalog-bundle.css?v=21">
-  <link rel="stylesheet" href="/templates/main-template.css?v=51">
+  <link rel="stylesheet" href="/templates/main-template.css?v=52">
 
   <style>
     /* Force white background */
