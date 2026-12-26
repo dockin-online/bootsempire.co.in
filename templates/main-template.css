@@ -4987,6 +4987,10 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   height: 100% !important;
 }
 
+.boots-mobile-row-leaf .boots-mobile-item-right {
+  padding-right: 26px !important;
+}
+
 .boots-mobile-item-img {
   height: 52px !important;
   width: 84px !important;

@@ -1214,7 +1214,7 @@
             `;
           }
           return `
-            <a href="${escapeHtml(cat.url)}" class="boots-mobile-row">
+            <a href="${escapeHtml(cat.url)}" class="boots-mobile-row boots-mobile-row-leaf">
               <span>${escapeHtml(cat.name)}</span>
               ${imgHtml ? `<span class="boots-mobile-item-right" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">${imgHtml}</span>` : ''}
             </a>
