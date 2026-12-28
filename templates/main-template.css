@@ -6000,12 +6000,15 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   white-space: nowrap !important;
 }
 
-/* Category Navigator Pill Buttons: wrap between words cleanly, never per-letter */
+/* Category Navigator Pill Buttons: stay single-line when there is space; wrap between words only when wider than container */
 .boots-category-pill {
+  display: inline-flex !important;
+  width: fit-content !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
 .boots-category-pill .framer-1ar6jkm {
+  width: max-content !important;
   max-width: 100% !important;
   height: auto !important;
   min-height: 48px !important;
@@ -6016,6 +6019,7 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
 .boots-category-pill .framer-1gye8if {
   max-width: 100% !important;
   width: auto !important;
+  flex: 0 1 auto !important;
   white-space: normal !important;
 }
 .boots-category-pill p.framer-text {
