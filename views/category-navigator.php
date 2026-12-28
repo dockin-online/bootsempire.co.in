@@ -42,7 +42,7 @@ $children    = $route['children'] ?? [];
               <div class="ssr-variant">
                 <div class="framer-1gye8if" data-framer-component-type="RichTextContainer" style="transform:none">
                   <p class="framer-text framer-styles-preset-jm1fxj" data-styles-preset="jHZzQ3giB" dir="auto"
-                    style="--framer-text-alignment:center; white-space:normal; overflow-wrap:anywhere;"><?= boots_h((string) ($child['name'] ?? '')) ?></p>
+                    style="--framer-text-alignment:center; white-space:normal;"><?= boots_h((string) ($child['name'] ?? '')) ?></p>
                 </div>
               </div>
             </div>

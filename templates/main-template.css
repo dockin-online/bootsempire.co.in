@@ -6000,7 +6000,7 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   white-space: nowrap !important;
 }
 
-/* Category Navigator Pill Buttons: wrap long text cleanly instead of clipping */
+/* Category Navigator Pill Buttons: wrap between words cleanly, never per-letter */
 .boots-category-pill {
   max-width: 100% !important;
   box-sizing: border-box !important;
@@ -6015,12 +6015,13 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
 .boots-category-pill .ssr-variant,
 .boots-category-pill .framer-1gye8if {
   max-width: 100% !important;
+  width: auto !important;
   white-space: normal !important;
 }
 .boots-category-pill p.framer-text {
   white-space: normal !important;
-  overflow-wrap: anywhere !important;
-  word-break: break-word !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
   text-align: center !important;
   line-height: 1.25 !important;
 }
