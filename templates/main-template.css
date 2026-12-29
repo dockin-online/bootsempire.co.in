@@ -2571,6 +2571,8 @@ th.framer-text {
   }
 }
 
+
+
 /* -------------------------------------------------------------
  * Mobile Navigation Drawer Styles (handled by .boots-mobile-menu-overlay below)
  * ------------------------------------------------------------- */
@@ -3282,84 +3284,6 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   content-visibility: auto;
   contain-intrinsic-size: auto 480px;
 }
-/* IG Desktop & IG Tablet-Mobile Order Now Button (exact Framer dimensions & gradient) */
-.boots-ig-order-btn {
-  --border-color: rgb(149, 124, 214) !important;
-  position: relative !important;
-  display: inline-flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  width: max-content !important;
-  min-width: max-content !important;
-  height: 35px !important;
-  padding: 5px 12px !important;
-  box-sizing: border-box !important;
-  border: 1px solid rgb(149, 124, 214) !important;
-  border-radius: 30px !important;
-  background-color: #ffffff !important;
-  text-decoration: none !important;
-  white-space: nowrap !important;
-}
-
-.boots-ig-order-btn::after {
-  display: none !important;
-}
-
-.boots-ig-order-btn .framer-184bgm4 {
-  position: relative !important;
-  flex: none !important;
-  width: auto !important;
-  height: auto !important;
-}
-
-.boots-ig-order-btn.boots-ig-mobile-btn,
-.boots-floating-order-now .boots-ig-order-btn {
-  height: 50px !important;
-  padding: 15px 15px 15px 16px !important;
-  gap: 8px !important;
-}
-
-.boots-ig-order-btn .framer-184bgm4 p,
-.boots-ig-order-btn p.framer-styles-preset-jm1fxj {
-  font-family: "Zing Rust Demo", "Google Sans", sans-serif !important;
-  font-size: 18px !important;
-  font-weight: 400 !important;
-  line-height: 21.6px !important;
-  margin: 0 !important;
-  white-space: nowrap !important;
-}
-
-.boots-ig-gradient-text {
-  background-image: radial-gradient(50% 300% at 52.5% 121.5%, rgb(255, 184, 79) 0%, rgb(255, 101, 65) 23%, rgb(118, 70, 196) 74%, rgb(186, 49, 182) 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
-  display: inline-block !important;
-}
-
-.boots-ig-icon-desktop {
-  width: 20px !important;
-  height: 20px !important;
-  flex-shrink: 0 !important;
-  position: relative !important;
-}
-
-.boots-ig-icon-mobile {
-  width: 32px !important;
-  height: 32px !important;
-  border-radius: 50% !important;
-  background-color: #3AA63A !important;
-  padding: 6px !important;
-  box-sizing: border-box !important;
-  overflow: hidden !important;
-  flex-shrink: 0 !important;
-  position: relative !important;
-}
-
 
 /* Navbar Logo fixed sizing across all 3 breakpoints */
 .boots-navbar-container [data-framer-name="Logo"],
@@ -5919,6 +5843,16 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   background: #1a1a1a;
   transform: translateY(-1px);
 }
+#boots-prod-modal .boots-prod-modal-cta.is-not-for-sale,
+#boots-prod-modal .boots-prod-modal-cta.is-not-for-sale:hover {
+  background: #e5e7eb !important;
+  color: #374151 !important;
+  border: 1px solid #d1d5db !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
 #boots-prod-modal .boots-prod-modal-cta-icon,
 #boots-le-lightbox .boots-prod-modal-cta-icon {
   width: 26px;
@@ -6072,4 +6006,75 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
 [data-framer-name="FAQ Section"] {
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
+}
+
+
+/* =============================================================
+ * Instagram Edition Theme (bootsempire.co.in)
+ * 1:1 layout, font sizes, icon sizes & padding with bootsempire.in —
+ * ONLY colors/gradient & icon swapped to Instagram.
+ * ============================================================= */
+:root {
+  --boots-ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+/* Navbar Desktop & Mobile Floating Order Now Pill */
+.framer-iOpsu {
+  border-color: #dc2743 !important;
+  --border-color: #dc2743 !important;
+  background-color: #ffffff !important;
+}
+.framer-iOpsu[data-border="true"]::after,
+.framer-iOpsu [data-border="true"]::after {
+  --border-color: #dc2743 !important;
+  border-color: #dc2743 !important;
+}
+.framer-iOpsu p.framer-text,
+.boots-floating-order-now .framer-iOpsu p,
+.framer-iOpsu .framer-184bgm4 p {
+  background-image: var(--boots-ig-gradient) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+.framer-iOpsu .framer-1qwuz5l {
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: var(--boots-ig-gradient) !important;
+}
+.framer-iOpsu .framer-1qwuz5l img {
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  transform: scale(1.18) !important;
+}
+
+/* Hero Slideshow Order Now Button */
+.boots-hero-order-btn {
+  background: var(--boots-ig-gradient) !important;
+  border-color: transparent !important;
+}
+.boots-hero-order-btn:hover {
+  filter: brightness(1.06) !important;
+}
+.boots-hero-order-btn .framer-8b0p76 p,
+.boots-hero-order-btn p.framer-text {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Product Modal & Limited Edition Lightbox Icon Circle (exact same 26x26 size) */
+#boots-prod-modal .boots-prod-modal-cta-icon,
+#boots-le-lightbox .boots-prod-modal-cta-icon {
+  background: var(--boots-ig-gradient) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+#boots-prod-modal .boots-prod-modal-cta-icon img,
+#boots-le-lightbox .boots-prod-modal-cta-icon img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  transform: scale(1.18) !important;
 }

@@ -14,7 +14,16 @@
           </a>
           
           <div class="framer-1pwjjn1-container" style="opacity:1">
-            <a class="framer-wetnG framer-wa64e framer-ulqofz framer-v-fbq14q framer-vxg36d boots-ig-order-btn" data-border="true" data-framer-name="IG Desktop" href="https://wa.me/918826524723" target="_blank" style="--border-bottom-width:1px;--border-color:rgb(149, 124, 214);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:var(--token-2792bf1b-a665-46b2-aa9c-8a03d5378a5c, rgb(255, 255, 255));border-radius:30px;opacity:1"><div class="framer-184bgm4" data-framer-component-type="RichTextContainer" style="transform:none;opacity:1"><p class="framer-text framer-styles-preset-jm1fxj" data-styles-preset="jHZzQ3giB" dir="auto"><span data-text-fill="true" class="framer-text boots-ig-gradient-text">Order Now</span></p></div><div class="framer-1qwuz5l boots-ig-icon-desktop" data-framer-name="Image" style="opacity:1"><div style="position:absolute;border-radius:inherit;top:0;right:0;bottom:0;left:0" data-framer-background-image-wrapper="true"><img decoding="auto" width="132" height="132" src="/assets/media/shared/instagram-order.svg" alt="" style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:cover"></div></div></a>
+            <a class="framer-iOpsu framer-wa64e framer-ulqofz framer-v-ulqofz framer-vxg36d" data-border="true" data-framer-name="Desktop" href="https://ig.me/m/bootsempire10" target="_blank" style="--border-bottom-width:1px;--border-color:var(--token-15f3899e-d39a-44e0-af6e-885a84d61e77, rgb(220, 39, 67));--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px;background-color:var(--token-2792bf1b-a665-46b2-aa9c-8a03d5378a5c, rgb(255, 255, 255));border-radius:30px;opacity:1">
+              <div class="framer-184bgm4" data-framer-component-type="RichTextContainer" style="transform:none;opacity:1">
+                <p class="framer-text framer-styles-preset-jm1fxj" data-styles-preset="jHZzQ3giB" dir="auto" style="color:var(--token-15f3899e-d39a-44e0-af6e-885a84d61e77, rgb(220, 39, 67))">Order Now</p>
+              </div>
+              <div class="framer-1qwuz5l" data-framer-name="Image" style="opacity:1">
+                <div style="position:absolute;border-radius:inherit;top:0;right:0;bottom:0;left:0" data-framer-background-image-wrapper="true">
+                  <img decoding="auto" width="960" height="962" sizes="(min-width: 1200px) 25px, (min-width: 810px) and (max-width: 1199.98px) 32px, (max-width: 809.98px) 32px" srcset="/assets/media/shared/instagram-order.svg 960w" src="/assets/media/shared/instagram-order.svg" alt style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:cover">
+                </div>
+              </div>
+            </a>
           </div>
         </div>
         <div class="framer-140xn7a" data-framer-name="Links Container" style="opacity:1">
@@ -88,7 +97,9 @@
               </div>
             </div>
           </a>
-          <div class="framer-1mmcnu2" data-framer-name="Buttons Container"><div class="framer-74rar9" data-border="true" data-framer-name="Hamburger Button" data-highlight="true" tabindex="0" style="--border-bottom-width:1px;--border-color:var(--token-18cb32d6-9a8e-4c9a-827e-05a7328cc52d, rgb(0, 0, 0));--border-left-width:1px;--border-right-width:1px;--border-style:dashed;--border-top-width:1px;cursor:pointer">
+          <div class="framer-1mmcnu2" data-framer-name="Buttons Container">
+            
+            <div class="framer-74rar9" data-border="true" data-framer-name="Hamburger Button" data-highlight="true" tabindex="0" style="--border-bottom-width:1px;--border-color:var(--token-18cb32d6-9a8e-4c9a-827e-05a7328cc52d, rgb(0, 0, 0));--border-left-width:1px;--border-right-width:1px;--border-style:dashed;--border-top-width:1px;cursor:pointer">
               <div class="framer-vd3y7w">
                 <div class="framer-up0ggs" style="background-color:var(--token-18cb32d6-9a8e-4c9a-827e-05a7328cc52d, rgb(0, 0, 0));border-radius:2px"></div>
                 <div class="framer-1nmri92" style="background-color:var(--token-18cb32d6-9a8e-4c9a-827e-05a7328cc52d, rgb(0, 0, 0));border-radius:2px"></div>

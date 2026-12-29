@@ -1081,23 +1081,75 @@
     }
   });
 
-  // Shared CMS categories loader & fuzzy helpers
+  // Shared CMS categories loader & fuzzy helpers (with localStorage cache + background refresh)
+  const __BOOTS_CATS_LS_KEY = 'boots_cats_cache_v2';
+  const __BOOTS_CATS_TTL_MS = 5 * 60 * 1000;
   let __bootsCatsCache = null;
   let __bootsCatsPromise = null;
-  function loadCmsCategories() {
-    if (__bootsCatsCache) return Promise.resolve(__bootsCatsCache);
+  function preloadRootMenuImages(cats) {
+    if (!Array.isArray(cats)) return;
+    cats.forEach(function (c) {
+      if (Number(c.parentId || 0) === 0 && c.menuImage) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = c.menuImage;
+      }
+    });
+  }
+  function readCatsFromStorage() {
+    try {
+      const raw = localStorage.getItem(__BOOTS_CATS_LS_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.categories) && parsed.categories.length) {
+        return parsed;
+      }
+    } catch (err) {}
+    return null;
+  }
+  function writeCatsToStorage(cats) {
+    try {
+      localStorage.setItem(__BOOTS_CATS_LS_KEY, JSON.stringify({
+        ts: Date.now(),
+        categories: cats
+      }));
+    } catch (err) {}
+  }
+  function fetchCmsCategoriesFresh() {
     if (__bootsCatsPromise) return __bootsCatsPromise;
     __bootsCatsPromise = fetch('/api/categories-search')
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        __bootsCatsCache = Array.isArray(data && data.categories) ? data.categories : [];
-        return __bootsCatsCache;
+        const list = Array.isArray(data && data.categories) ? data.categories : [];
+        if (list.length) {
+          __bootsCatsCache = list;
+          writeCatsToStorage(list);
+          preloadRootMenuImages(list);
+        }
+        return __bootsCatsCache || [];
       })
       .catch(function () {
-        __bootsCatsCache = [];
-        return [];
+        return __bootsCatsCache || [];
+      })
+      .finally(function () {
+        __bootsCatsPromise = null;
       });
     return __bootsCatsPromise;
+  }
+  function loadCmsCategories() {
+    if (__bootsCatsCache && __bootsCatsCache.length) {
+      return Promise.resolve(__bootsCatsCache);
+    }
+    const stored = readCatsFromStorage();
+    if (stored) {
+      __bootsCatsCache = stored.categories;
+      preloadRootMenuImages(__bootsCatsCache);
+      if ((Date.now() - (stored.ts || 0)) > __BOOTS_CATS_TTL_MS) {
+        fetchCmsCategoriesFresh();
+      }
+      return Promise.resolve(__bootsCatsCache);
+    }
+    return fetchCmsCategoriesFresh();
   }
 
   function escapeHtml(str) {
@@ -1116,17 +1168,11 @@
       const contactLink = '/contact';
 
       const fallbackRoots = [
-        { id: -1, parentId: 0, name: 'Football Boots', url: '/shop/football-boots', menuImage: '/assets/media/home/limited%20edition/1.avif' },
-        { id: -2, parentId: 0, name: 'Retro Boots', url: '/shop/retro-boots', menuImage: '/assets/media/home/limited%20edition/4.avif' },
-        { id: -3, parentId: 0, name: 'Gloves', url: '/shop/gloves', menuImage: '/assets/media/home/surfaces/fg.avif' },
-        { id: -4, parentId: 0, name: 'Accessories', url: '/shop/accessories', menuImage: '/assets/media/home/surfaces/tf.avif' }
+        { id: -1, parentId: 0, name: 'Football Boots', url: '/shop/football-boots', menuImage: '' },
+        { id: -2, parentId: 0, name: 'Retro Boots', url: '/shop/retro-boots', menuImage: '' },
+        { id: -3, parentId: 0, name: 'Gloves', url: '/shop/gloves', menuImage: '' },
+        { id: -4, parentId: 0, name: 'Accessories', url: '/shop/accessories', menuImage: '' }
       ];
-      const fallbackImages = {
-        'Football Boots': '/assets/media/home/limited%20edition/1.avif',
-        'Retro Boots': '/assets/media/home/limited%20edition/4.avif',
-        'Gloves': '/assets/media/home/surfaces/fg.avif',
-        'Accessories': '/assets/media/home/surfaces/tf.avif'
-      };
 
       if (!menuOverlay) {
         menuOverlay = document.createElement('div');
@@ -1198,7 +1244,7 @@
         const children = getChildrenOf(current.id, cats);
         listEl.innerHTML = children.map(function (cat) {
           const hasKids = getChildrenOf(cat.id, cats).length > 0;
-          const imgSrc = cat.menuImage || (Number(cat.parentId || 0) === 0 ? fallbackImages[cat.name] : '') || '';
+          const imgSrc = cat.menuImage || '';
           const imgHtml = imgSrc
             ? `<img class="boots-mobile-item-img" src="${escapeHtml(imgSrc)}" alt="" loading="lazy" decoding="async" style="width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0;" />`
             : '';
@@ -1231,9 +1277,14 @@
         document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
         loadCmsCategories().then(function () {
-          renderLevel();
+          if (menuOverlay.classList.contains('is-open')) {
+            renderLevel();
+          }
         });
       }
+
+      // Warm cache & preload root CMS menu images immediately so first open is never wrong
+      loadCmsCategories();
 
       function closeMenu(e) {
         if (e) e.preventDefault();
@@ -1351,29 +1402,40 @@
   });
 
   // -------------------------------------------------------------
-  // Component 10: Floating Instagram Order Now Button (IG Tablet - Mobile)
+  // Component 10: Floating WhatsApp Order Now Button (Tablet/Mobile)
   // -------------------------------------------------------------
   BootsTemplate.registerComponent('floatingOrderButton', {
     init: function () {
-      const imgPath = '/assets/media/shared/instagram-order.svg';
-      const existing = document.querySelector('.boots-floating-order-now a');
-      if (existing) {
-        existing.outerHTML = `<a class="framer-wetnG framer-wa64e framer-ulqofz framer-v-jg8gsd framer-vxg36d boots-ig-order-btn boots-ig-mobile-btn" data-border="true" data-framer-name="IG Tablet - Mobile" href="https://wa.me/918826524723" target="_blank" style="background:#0B0B0B;color:#ffffff;border:1px solid rgba(255,255,255,0.14);box-shadow:0 10px 28px rgba(0,0,0,0.28);border-radius:999px"><div class="framer-184bgm4" data-framer-component-type="RichTextContainer" style="transform:none"><p class="framer-text framer-styles-preset-jm1fxj" data-styles-preset="jHZzQ3giB" dir="auto"><span data-text-fill="true" class="framer-text boots-ig-gradient-text">Order Now</span></p></div><div class="framer-1qwuz5l boots-ig-icon-mobile" data-framer-name="Image"><div style="position:relative;width:100%;height:100%;border-radius:inherit" data-framer-background-image-wrapper="true"><img decoding="async" width="132" height="132" src="${imgPath}" alt="" style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:contain"></div></div></a>`;
-        return;
-      }
+      const isLive = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      const basePath = getBasePath();
+      const imgPath = isLive ? '/assets/media/shared/instagram-order.svg' : `${basePath}assets/media/shared/instagram-order.svg`;
+
+      // Fix any existing Order Now buttons in HTML that have broken relative ./assets
+      const existingImgs = document.querySelectorAll('.framer-1qwuz5l img, .boots-floating-order-now img');
+      existingImgs.forEach(img => {
+        const srcAttr = img.getAttribute('src');
+        if (srcAttr && (srcAttr.startsWith('./assets/') || (!srcAttr.startsWith('/') && !srcAttr.startsWith('http')))) {
+          img.src = '/assets/media/shared/instagram-order.svg';
+        }
+        const srcsetAttr = img.getAttribute('srcset');
+        if (srcsetAttr && srcsetAttr.includes('./assets/')) {
+          img.srcset = srcsetAttr.replaceAll('./assets/', '/assets/');
+        }
+      });
 
       if (document.querySelector('.boots-floating-order-now-wrapper')) return;
+
       const floatBtn = document.createElement('div');
       floatBtn.className = 'ssr-variant hidden-gds7e7 boots-floating-order-now-wrapper';
       floatBtn.innerHTML = `
         <div class="framer-u6sc3y-container boots-floating-order-now hidden-gds7e7">
-          <a class="framer-wetnG framer-wa64e framer-ulqofz framer-v-jg8gsd framer-vxg36d boots-ig-order-btn boots-ig-mobile-btn" data-border="true" data-framer-name="IG Tablet - Mobile" href="https://wa.me/918826524723" target="_blank" style="background:#0B0B0B;color:#ffffff;border:1px solid rgba(255,255,255,0.14);box-shadow:0 10px 28px rgba(0,0,0,0.28);border-radius:999px">
-            <div class="framer-184bgm4" data-framer-component-type="RichTextContainer" style="transform:none">
-              <p class="framer-text framer-styles-preset-jm1fxj" data-styles-preset="jHZzQ3giB" dir="auto"><span data-text-fill="true" class="framer-text boots-ig-gradient-text">Order Now</span></p>
+          <a class="framer-iOpsu framer-wa64e framer-ulqofz framer-v-1knsz0m framer-vxg36d" data-border="true" data-framer-name="Tablet - Mobile" href="https://ig.me/m/bootsempire10" target="_blank" style="background:#0B0B0B;color:#ffffff;border:1px solid rgba(255,255,255,0.14);box-shadow:0 10px 28px rgba(0,0,0,0.28);border-radius:999px">
+            <div class="framer-184bgm4" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv:#ffffff;transform:none">
+              <p class="framer-text framer-styles-preset-jm1fxj" data-styles-preset="jHZzQ3giB" dir="auto" style="--framer-text-color:#ffffff;color:#ffffff">Order Now</p>
             </div>
-            <div class="framer-1qwuz5l boots-ig-icon-mobile" data-framer-name="Image">
+            <div class="framer-1qwuz5l" data-framer-name="Image">
               <div style="position:relative;width:100%;height:100%;border-radius:inherit" data-framer-background-image-wrapper="true">
-                <img decoding="async" width="132" height="132" src="${imgPath}" alt="" style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:contain">
+                <img decoding="async" width="960" height="962" sizes="(min-width: 1200px) 25px, (min-width: 810px) and (max-width: 1199.98px) 32px, (max-width: 809.98px) 32px" srcset="${imgPath} 960w" src="${imgPath}" alt="" style="display:block;width:100%;height:100%;border-radius:inherit;object-position:center;object-fit:contain">
               </div>
             </div>
           </a>
@@ -1683,6 +1745,7 @@
         if (brandEl) brandEl.textContent = brand;
         if (modelEl) modelEl.textContent = model;
         if (ctaEl) {
+          const absImg = toAbsMediaUrl(src);
           ctaEl.setAttribute('href', 'https://ig.me/m/bootsempire10');
         }
 
@@ -1768,6 +1831,16 @@
       const titleEl = modal.querySelector('.boots-prod-modal-title');
       const trackEl = modal.querySelector('.boots-prod-modal-track');
       const thumbsEl = modal.querySelector('.boots-prod-modal-thumbs');
+      const ctaEl = modal.querySelector('.boots-prod-modal-cta');
+      const wishBtnEl = modal.querySelector('.boots-prod-modal-wish');
+      let currentItem = null;
+      function syncModalWish() {
+        if (!wishBtnEl || !currentItem) return;
+        const saved = BootsWishlist.has(currentItem.key);
+        wishBtnEl.classList.toggle('is-saved', saved);
+        wishBtnEl.setAttribute('aria-pressed', saved ? 'true' : 'false');
+        wishBtnEl.setAttribute('aria-label', saved ? 'Remove from wishlist' : 'Save to wishlist');
+      }
 
       let prevOverflow = '';
       let lastTrigger = null;
@@ -1799,7 +1872,6 @@
           titleEl.textContent = title;
           titleEl.style.display = title ? '' : 'none';
         }
-
         const firstAbs = toAbsMediaUrl(images[0]);
         const cardHref = card.getAttribute('href') || window.location.pathname;
         currentItem = {
@@ -1810,8 +1882,27 @@
         };
         syncModalWish();
         if (ctaEl) {
-          ctaEl.href = 'https://ig.me/m/bootsempire10';
+          const isGripSocks = /\/grip-socks(\/|$|\?|#)/i.test(String(cardHref || '') + ' ' + String(window.location.pathname || ''));
+          const labelEl = ctaEl.querySelector('span:first-child');
+          const iconEl = ctaEl.querySelector('.boots-prod-modal-cta-icon');
+          if (isGripSocks) {
+            ctaEl.classList.add('is-not-for-sale');
+            ctaEl.removeAttribute('href');
+            ctaEl.removeAttribute('target');
+            ctaEl.setAttribute('aria-disabled', 'true');
+            if (labelEl) labelEl.textContent = 'Not for sale';
+            if (iconEl) iconEl.style.display = 'none';
+          } else {
+            ctaEl.classList.remove('is-not-for-sale');
+            ctaEl.removeAttribute('aria-disabled');
+            ctaEl.setAttribute('target', '_blank');
+            const prodAbsUrl = (cardHref && cardHref !== '#') ? toAbsMediaUrl(cardHref) : firstAbs;
+            ctaEl.href = 'https://ig.me/m/bootsempire10';
+            if (labelEl) labelEl.textContent = 'Order Now';
+            if (iconEl) iconEl.style.display = '';
+          }
         }
+
         trackEl.innerHTML = images.map(function (src, i) {
           return '<div class="boots-prod-modal-slide">' +
             '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(title || ('Product image ' + (i + 1))) + '" draggable="false" />' +
@@ -1880,6 +1971,14 @@
       if (closeBtn) {
         closeBtn.addEventListener('click', closeModal);
       }
+      if (ctaEl) {
+        ctaEl.addEventListener('click', function (e) {
+          if (ctaEl.classList.contains('is-not-for-sale')) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        });
+      }
       if (wishBtnEl) {
         wishBtnEl.addEventListener('click', function () {
           if (!currentItem) return;
@@ -1912,6 +2011,40 @@
   }
 
   window.BootsTemplate = BootsTemplate;
+
+  // -------------------------------------------------------------
+  // Hostname-Gated Analytics (GTM/GA4 + Meta Pixel)
+  // Fires ONLY on the live production domain so staging sends 0 false data.
+  // -------------------------------------------------------------
+  (function initLiveTracking() {
+    var host = (window.location.hostname || '').toLowerCase();
+    var isLive = (host === 'bootsempire.co.in' || host === 'www.bootsempire.co.in');
+    if (!isLive || window.__bootsTrackingLoaded) return;
+    window.__bootsTrackingLoaded = true;
+
+    // Google Tag Manager (GA4)
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    window.gtag('js', new Date());
+    var gtmScript = document.createElement('script');
+    gtmScript.async = true;
+    gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NMKLHKRV';
+    document.head.appendChild(gtmScript);
+
+    // Meta Pixel
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', '679507708429507');
+    window.fbq('track', 'PageView');
+  })();
 
   // -------------------------------------------------------------
   // Component 18: Wishlist Page (/wishlist)
