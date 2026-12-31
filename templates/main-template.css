@@ -2776,7 +2776,25 @@ th.framer-text {
 /* Boots Empire - Interactive FAQ Accordion */
 .framer-pTUAu .framer-NNzBJ {
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+}
+
+[data-framer-name="FAQ Section"],
+.framer-pTUAu,
+.framer-pTUAu.framer-1lzu45u,
+.framer-pTUAu > div,
+.framer-pTUAu .framer-1lso6oc,
+.framer-pTUAu .framer-1kb21rg,
+.framer-pTUAu .boots-faq-answer {
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  content-visibility: visible !important;
+  contain: none !important;
 }
 
 .framer-pTUAu .framer-1kb21rg {
@@ -3278,7 +3296,6 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   contain: layout style paint;
 }
 
-.framer-pTUAu,
 .boots-community-card-container,
 .boots-footer-container {
   content-visibility: auto;
@@ -6002,8 +6019,7 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
 [data-framer-name="Limited Edition Section"],
 [data-framer-name="Customer Section"],
 [data-framer-name="Boots Production Section"],
-[data-framer-name="Reviews Section"],
-[data-framer-name="FAQ Section"] {
+[data-framer-name="Reviews Section"] {
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
 }
@@ -6039,14 +6055,14 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   color: transparent !important;
 }
 .framer-iOpsu .framer-1qwuz5l {
-  border-radius: 50% !important;
-  overflow: hidden !important;
-  background: var(--boots-ig-gradient) !important;
+  border-radius: 22% !important;
+  overflow: visible !important;
+  background: transparent !important;
 }
 .framer-iOpsu .framer-1qwuz5l img {
-  border-radius: 50% !important;
-  object-fit: cover !important;
-  transform: scale(1.18) !important;
+  border-radius: 22% !important;
+  object-fit: contain !important;
+  transform: none !important;
 }
 
 /* Hero Slideshow Order Now Button */
@@ -6063,18 +6079,19 @@ a[style*="rgb(255, 255, 255)"] .framer-8b0p76 .framer-text {
   -webkit-text-fill-color: #ffffff !important;
 }
 
-/* Product Modal & Limited Edition Lightbox Icon Circle (exact same 26x26 size) */
+/* Product Modal & Limited Edition Lightbox Icon (exact same 26x26 size, zero clipping) */
 #boots-prod-modal .boots-prod-modal-cta-icon,
 #boots-le-lightbox .boots-prod-modal-cta-icon {
-  background: var(--boots-ig-gradient) !important;
+  background: transparent !important;
+  border-radius: 22% !important;
   padding: 0 !important;
-  overflow: hidden !important;
+  overflow: visible !important;
 }
 #boots-prod-modal .boots-prod-modal-cta-icon img,
 #boots-le-lightbox .boots-prod-modal-cta-icon img {
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover !important;
-  border-radius: 50% !important;
-  transform: scale(1.18) !important;
+  object-fit: contain !important;
+  border-radius: 22% !important;
+  transform: none !important;
 }
